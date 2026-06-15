@@ -1,0 +1,2533 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vinayak — 90-Day Placement Roadmap</title>
+<style>
+  :root {
+    --bg: #0A0F1A;
+    --bg2: #111827;
+    --bg3: #1C2536;
+    --border: #1E2D45;
+    --border2: #2A3A55;
+    --text: #E8EDF5;
+    --text2: #8A9BBB;
+    --text3: #5A6B88;
+    --accent: #3B82F6;
+    --accent2: #1D4ED8;
+    --gold: #F59E0B;
+    --gold2: #D97706;
+    --green: #10B981;
+    --green2: #065F46;
+    --green3: #D1FAE5;
+    --red: #EF4444;
+    --purple: #8B5CF6;
+    --orange: #F97316;
+    --cyan: #06B6D4;
+
+    /* Phase colors */
+    --p1: #3B82F6;
+    --p2: #10B981;
+    --p3: #F59E0B;
+    --p4: #8B5CF6;
+
+    --radius: 10px;
+    --radius-sm: 6px;
+    --radius-lg: 14px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    font-size: 14px;
+    line-height: 1.5;
+    min-height: 100vh;
+  }
+
+  /* HEADER */
+  .header {
+    background: linear-gradient(135deg, #0A0F1A 0%, #0F1E38 50%, #0A1628 100%);
+    border-bottom: 1px solid var(--border);
+    padding: 24px 32px 20px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+
+  .header-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 16px;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .brand-icon {
+    width: 40px; height: 40px;
+    background: linear-gradient(135deg, var(--accent), var(--purple));
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px;
+    flex-shrink: 0;
+  }
+
+  .brand-name {
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: -0.3px;
+    background: linear-gradient(135deg, #E8EDF5, #8A9BBB);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .brand-sub {
+    font-size: 12px;
+    color: var(--text3);
+    margin-top: 1px;
+  }
+
+  .header-badges {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+  }
+
+  .badge {
+    font-size: 11px;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 20px;
+    letter-spacing: 0.3px;
+  }
+
+  .badge-gold { background: rgba(245,158,11,0.15); color: var(--gold); border: 1px solid rgba(245,158,11,0.3); }
+  .badge-green { background: rgba(16,185,129,0.15); color: var(--green); border: 1px solid rgba(16,185,129,0.3); }
+  .badge-blue { background: rgba(59,130,246,0.15); color: var(--accent); border: 1px solid rgba(59,130,246,0.3); }
+
+  /* PHASE TIMELINE */
+  .phase-bar {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+  }
+
+  .phase-pill {
+    padding: 6px 10px;
+    border-radius: var(--radius-sm);
+    border: 1px solid;
+    cursor: pointer;
+    transition: all 0.2s;
+    text-align: center;
+  }
+
+  .phase-pill:hover { filter: brightness(1.1); }
+  .phase-pill.active { filter: brightness(1.2); transform: translateY(-1px); }
+
+  .phase-pill-num { font-size: 10px; font-weight: 600; opacity: 0.7; }
+  .phase-pill-name { font-size: 11px; font-weight: 600; margin-top: 1px; }
+  .phase-pill-dates { font-size: 10px; opacity: 0.6; }
+
+  .pp1 { background: rgba(59,130,246,0.1); border-color: rgba(59,130,246,0.3); color: #93C5FD; }
+  .pp1.active { background: rgba(59,130,246,0.2); border-color: #3B82F6; }
+  .pp2 { background: rgba(16,185,129,0.1); border-color: rgba(16,185,129,0.3); color: #6EE7B7; }
+  .pp2.active { background: rgba(16,185,129,0.2); border-color: #10B981; }
+  .pp3 { background: rgba(245,158,11,0.1); border-color: rgba(245,158,11,0.3); color: #FCD34D; }
+  .pp3.active { background: rgba(245,158,11,0.2); border-color: #F59E0B; }
+  .pp4 { background: rgba(139,92,246,0.1); border-color: rgba(139,92,246,0.3); color: #C4B5FD; }
+  .pp4.active { background: rgba(139,92,246,0.2); border-color: #8B5CF6; }
+
+  /* MAIN NAV */
+  .main-nav {
+    display: flex;
+    gap: 4px;
+    padding: 16px 32px;
+    border-bottom: 1px solid var(--border);
+    background: var(--bg);
+    overflow-x: auto;
+  }
+
+  .nav-tab {
+    font-size: 13px;
+    font-weight: 500;
+    padding: 7px 16px;
+    border-radius: 8px;
+    cursor: pointer;
+    border: 1px solid transparent;
+    color: var(--text3);
+    transition: all 0.15s;
+    white-space: nowrap;
+    background: transparent;
+  }
+
+  .nav-tab:hover { color: var(--text2); background: var(--bg2); }
+  .nav-tab.active { color: var(--accent); background: rgba(59,130,246,0.1); border-color: rgba(59,130,246,0.3); }
+
+  /* CONTENT */
+  .content {
+    padding: 24px 32px;
+    max-width: 1400px;
+    margin: 0 auto;
+  }
+
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; }
+
+  /* STATS ROW */
+  .stats-row {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 12px;
+    margin-bottom: 24px;
+  }
+
+  .stat-card {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 14px 16px;
+    text-align: center;
+  }
+
+  .stat-n { font-size: 26px; font-weight: 700; letter-spacing: -1px; }
+  .stat-l { font-size: 11px; color: var(--text3); margin-top: 2px; font-weight: 500; }
+
+  /* PROGRESS OVERVIEW */
+  .progress-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 24px;
+  }
+
+  .progress-card {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 18px 20px;
+  }
+
+  .progress-card-title {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text2);
+    margin-bottom: 14px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  .skill-progress-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+
+  .sp-label { font-size: 12px; font-weight: 500; min-width: 140px; color: var(--text); }
+  .sp-bar-bg { flex: 1; height: 6px; background: var(--bg3); border-radius: 3px; overflow: hidden; }
+  .sp-bar-fill { height: 100%; border-radius: 3px; transition: width 1s ease; }
+  .sp-pct { font-size: 11px; color: var(--text3); min-width: 30px; text-align: right; }
+
+  /* PHASE CARDS */
+  .phase-overview {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+    margin-bottom: 24px;
+  }
+
+  .phase-card {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 18px 20px;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .phase-card:hover { border-color: var(--border2); transform: translateY(-2px); }
+
+  .phase-card-header { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
+  .phase-dot { width: 10px; height: 10px; border-radius: 50%; }
+  .phase-card-title { font-size: 15px; font-weight: 600; }
+  .phase-card-dates { font-size: 11px; color: var(--text3); margin-left: auto; }
+
+  .phase-skills { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+  .phase-skill-chip {
+    font-size: 11px;
+    font-weight: 500;
+    padding: 3px 9px;
+    border-radius: 20px;
+    border: 1px solid;
+  }
+
+  /* WEEK VIEW */
+  .week-section { margin-bottom: 24px; }
+
+  .week-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 10px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .week-title { font-size: 13px; font-weight: 600; color: var(--text2); }
+  .week-phase-tag { font-size: 11px; padding: 2px 8px; border-radius: 20px; font-weight: 600; }
+
+  .day-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 8px; }
+
+  .day-card {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 10px;
+    cursor: pointer;
+    transition: all 0.2s;
+    min-height: 100px;
+    position: relative;
+  }
+
+  .day-card:hover { border-color: var(--border2); }
+  .day-card.done { background: rgba(16,185,129,0.08); border-color: rgba(16,185,129,0.3); }
+  .day-card.today { border: 2px solid var(--accent); box-shadow: 0 0 0 3px rgba(59,130,246,0.1); }
+  .day-card.locked { opacity: 0.4; cursor: default; }
+
+  .day-num { font-size: 10px; font-weight: 600; color: var(--text3); margin-bottom: 4px; }
+  .day-date { font-size: 9px; color: var(--text3); margin-bottom: 5px; }
+  .day-title { font-size: 11px; font-weight: 600; color: var(--text); line-height: 1.35; margin-bottom: 5px; }
+  .day-skill { font-size: 10px; padding: 1px 6px; border-radius: 10px; font-weight: 600; display: inline-block; }
+  .day-check { position: absolute; top: 8px; right: 8px; font-size: 14px; }
+  .day-hours { font-size: 10px; color: var(--text3); margin-top: 4px; }
+
+  /* DETAIL PANEL */
+  .detail-panel {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 24px;
+    margin-top: 16px;
+    display: none;
+  }
+
+  .detail-panel.open { display: block; }
+
+  .detail-header { display: flex; align-items: flex-start; justify-content: space-between; margin-bottom: 20px; }
+  .detail-date { font-size: 12px; color: var(--text3); margin-bottom: 4px; }
+  .detail-title { font-size: 20px; font-weight: 700; }
+  .detail-meta { display: flex; gap: 8px; margin-top: 8px; flex-wrap: wrap; }
+  .close-btn {
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    color: var(--text2);
+    padding: 6px 12px;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    font-size: 12px;
+    flex-shrink: 0;
+  }
+
+  .detail-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+
+  .detail-block { margin-bottom: 16px; }
+  .detail-block-label {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    color: var(--text3);
+    margin-bottom: 8px;
+  }
+
+  .schedule-row {
+    display: flex;
+    gap: 12px;
+    padding: 8px 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .schedule-row:last-child { border-bottom: none; }
+  .sched-time { font-size: 12px; font-weight: 600; color: var(--accent); min-width: 90px; }
+  .sched-body { flex: 1; }
+  .sched-task { font-size: 13px; color: var(--text); }
+  .sched-note { font-size: 11px; color: var(--text3); margin-top: 2px; }
+
+  .res-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 20px;
+    margin: 3px 3px 3px 0;
+    cursor: pointer;
+    text-decoration: none;
+    border: 1px solid;
+  }
+
+  .res-yt { background: rgba(239,68,68,0.1); color: #FCA5A5; border-color: rgba(239,68,68,0.3); }
+  .res-free { background: rgba(16,185,129,0.1); color: #6EE7B7; border-color: rgba(16,185,129,0.3); }
+  .res-pdf { background: rgba(59,130,246,0.1); color: #93C5FD; border-color: rgba(59,130,246,0.3); }
+  .res-paid { background: rgba(245,158,11,0.1); color: #FCD34D; border-color: rgba(245,158,11,0.3); }
+
+  .checklist-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    padding: 6px 0;
+    border-bottom: 1px solid var(--border);
+    cursor: pointer;
+  }
+
+  .checklist-item:last-child { border-bottom: none; }
+
+  .check-circle {
+    width: 18px; height: 18px;
+    border: 2px solid var(--border2);
+    border-radius: 50%;
+    flex-shrink: 0;
+    margin-top: 1px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 10px;
+    transition: all 0.2s;
+  }
+
+  .checklist-item.checked .check-circle {
+    background: var(--green);
+    border-color: var(--green);
+    color: white;
+  }
+
+  .check-text { font-size: 13px; color: var(--text); }
+  .checklist-item.checked .check-text { color: var(--text3); text-decoration: line-through; }
+
+  /* RESOURCES TAB */
+  .resources-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+
+  .resource-card {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 18px;
+    transition: all 0.2s;
+  }
+
+  .resource-card:hover { border-color: var(--border2); }
+
+  .rc-header { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
+  .rc-icon { font-size: 22px; }
+  .rc-title { font-size: 14px; font-weight: 600; }
+  .rc-sub { font-size: 11px; color: var(--text3); }
+
+  .rc-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    padding: 8px 0;
+    border-top: 1px solid var(--border);
+  }
+
+  .rc-tag { font-size: 10px; font-weight: 700; padding: 2px 7px; border-radius: 20px; flex-shrink: 0; margin-top: 1px; }
+  .rc-tag-free { background: rgba(16,185,129,0.15); color: #6EE7B7; }
+  .rc-tag-paid { background: rgba(245,158,11,0.15); color: #FCD34D; }
+  .rc-tag-cert { background: rgba(139,92,246,0.15); color: #C4B5FD; }
+
+  .rc-name { font-size: 13px; color: var(--text); font-weight: 500; }
+  .rc-desc { font-size: 11px; color: var(--text3); margin-top: 2px; }
+
+  /* PROJECTS TAB */
+  .projects-grid { display: grid; grid-template-columns: 1fr; gap: 16px; }
+
+  .project-card {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 20px;
+  }
+
+  .pc-header { display: flex; align-items: center; gap: 14px; margin-bottom: 14px; }
+  .pc-num {
+    width: 36px; height: 36px;
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 16px; font-weight: 700;
+    flex-shrink: 0;
+  }
+
+  .pc-title { font-size: 16px; font-weight: 600; }
+  .pc-phase { font-size: 11px; color: var(--text3); }
+  .pc-week { font-size: 11px; color: var(--text3); margin-left: auto; }
+
+  .pc-desc { font-size: 13px; color: var(--text2); line-height: 1.6; margin-bottom: 12px; }
+
+  .pc-steps { list-style: none; }
+  .pc-step {
+    display: flex;
+    gap: 10px;
+    font-size: 12px;
+    color: var(--text2);
+    padding: 5px 0;
+    border-top: 1px solid var(--border);
+  }
+
+  .pc-step-n {
+    width: 18px; height: 18px;
+    border-radius: 50%;
+    background: var(--bg3);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 10px; font-weight: 600;
+    flex-shrink: 0; margin-top: 1px;
+    color: var(--text3);
+  }
+
+  .pc-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+  .pc-chip {
+    font-size: 11px; font-weight: 500;
+    padding: 3px 10px;
+    border-radius: 20px;
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    color: var(--text3);
+  }
+
+  /* RESUME TAB */
+  .resume-builder {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+  }
+
+  .resume-section {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 20px;
+    margin-bottom: 16px;
+  }
+
+  .rs-title { font-size: 14px; font-weight: 600; margin-bottom: 12px; display: flex; align-items: center; gap: 8px; }
+  .rs-dot { width: 8px; height: 8px; border-radius: 50%; }
+
+  .rs-item { padding: 8px 0; border-bottom: 1px solid var(--border); font-size: 13px; color: var(--text2); }
+  .rs-item:last-child { border-bottom: none; }
+  .rs-item strong { color: var(--text); }
+
+  .timeline-row { display: flex; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--border); }
+  .timeline-row:last-child { border-bottom: none; }
+  .tl-month { font-size: 11px; font-weight: 600; color: var(--text3); min-width: 65px; }
+  .tl-event { font-size: 12px; color: var(--text); }
+  .tl-note { font-size: 11px; color: var(--text3); }
+
+  /* CERTIFICATIONS */
+  .cert-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+
+  .cert-card {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 16px;
+  }
+
+  .cert-icon { font-size: 28px; margin-bottom: 8px; }
+  .cert-name { font-size: 14px; font-weight: 600; margin-bottom: 4px; }
+  .cert-provider { font-size: 11px; color: var(--text3); margin-bottom: 8px; }
+  .cert-details { font-size: 12px; color: var(--text2); line-height: 1.5; }
+  .cert-when { font-size: 11px; font-weight: 600; padding: 3px 8px; border-radius: 20px; display: inline-block; margin-top: 8px; }
+
+  /* SECTION TITLE */
+  .section-title {
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 6px;
+    letter-spacing: -0.3px;
+  }
+
+  .section-sub { font-size: 13px; color: var(--text3); margin-bottom: 20px; }
+
+  /* JOB TARGETS */
+  .job-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-bottom: 24px; }
+
+  .job-card {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 16px;
+  }
+
+  .job-role { font-size: 14px; font-weight: 600; margin-bottom: 4px; }
+  .job-salary { font-size: 13px; color: var(--green); font-weight: 600; margin-bottom: 8px; }
+  .job-companies { font-size: 12px; color: var(--text3); }
+  .job-skills { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 8px; }
+  .job-skill { font-size: 10px; font-weight: 600; padding: 2px 7px; border-radius: 10px; background: var(--bg3); color: var(--text3); border: 1px solid var(--border); }
+
+  /* DIVIDER */
+  .divider { border: none; border-top: 1px solid var(--border); margin: 24px 0; }
+
+  /* GUARANTEE BANNER */
+  .guarantee-banner {
+    background: linear-gradient(135deg, rgba(16,185,129,0.1), rgba(59,130,246,0.1));
+    border: 1px solid rgba(16,185,129,0.3);
+    border-radius: var(--radius-lg);
+    padding: 20px 24px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 24px;
+  }
+
+  .gb-icon { font-size: 32px; }
+  .gb-title { font-size: 16px; font-weight: 700; color: var(--green); margin-bottom: 4px; }
+  .gb-text { font-size: 13px; color: var(--text2); line-height: 1.5; }
+
+  /* SCROLLBAR */
+  ::-webkit-scrollbar { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-track { background: var(--bg); }
+  ::-webkit-scrollbar-thumb { background: var(--border2); border-radius: 3px; }
+
+  /* TOOLTIP */
+  .tooltip-wrap { position: relative; }
+  .tooltip {
+    position: absolute;
+    bottom: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--bg3);
+    border: 1px solid var(--border2);
+    color: var(--text);
+    font-size: 11px;
+    padding: 5px 9px;
+    border-radius: 6px;
+    white-space: nowrap;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.15s;
+    z-index: 200;
+    margin-bottom: 4px;
+  }
+
+  .tooltip-wrap:hover .tooltip { opacity: 1; }
+
+  /* RESPONSIVE HINT */
+  @media (max-width: 768px) {
+    .header { padding: 16px; }
+    .content { padding: 16px; }
+    .stats-row { grid-template-columns: repeat(3, 1fr); }
+    .phase-bar { grid-template-columns: repeat(2, 1fr); }
+    .day-grid { grid-template-columns: repeat(4, 1fr); }
+    .resources-grid, .cert-grid, .job-grid { grid-template-columns: 1fr; }
+    .progress-grid, .phase-overview, .resume-builder, .detail-grid { grid-template-columns: 1fr; }
+  }
+
+  /* PULSE animation for today */
+  @keyframes pulse-border {
+    0%, 100% { box-shadow: 0 0 0 3px rgba(59,130,246,0.2); }
+    50% { box-shadow: 0 0 0 6px rgba(59,130,246,0.05); }
+  }
+
+  .day-card.today { animation: pulse-border 2.5s infinite; }
+
+  /* ABB badge */
+  .abb-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    background: rgba(239,68,68,0.1);
+    border: 1px solid rgba(239,68,68,0.3);
+    color: #FCA5A5;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 3px 9px;
+    border-radius: 20px;
+  }
+
+  /* Progress tracker bar at top */
+  .master-progress {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 16px 20px;
+    margin-bottom: 20px;
+  }
+
+  .mp-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+  .mp-title { font-size: 13px; font-weight: 600; color: var(--text2); }
+  .mp-pct { font-size: 20px; font-weight: 700; color: var(--accent); }
+  .mp-bar-bg { height: 8px; background: var(--bg3); border-radius: 4px; overflow: hidden; margin-bottom: 8px; }
+  .mp-bar-fill { height: 100%; background: linear-gradient(90deg, var(--accent), var(--purple)); border-radius: 4px; width: 0%; transition: width 1s ease; }
+  .mp-phases { display: flex; gap: 4px; }
+  .mp-phase-seg { height: 3px; border-radius: 2px; flex: 1; }
+
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="header">
+  <div class="header-top">
+    <div class="brand">
+      <div class="brand-icon">⚡</div>
+      <div>
+        <div class="brand-name">Vinayak's 90-Day Placement Sprint</div>
+        <div class="brand-sub">June 16 – September 13, 2026 · Electrical Engineering · Maharashtra Jobs</div>
+      </div>
+    </div>
+    <div class="header-badges">
+      <span class="abb-badge">🏭 ABB Intern</span>
+      <span class="badge badge-gold">🎯 Placement Goal: Sep 2026</span>
+      <span class="badge badge-green" id="today-badge">Day 1 of 90</span>
+    </div>
+  </div>
+
+  <div class="phase-bar">
+    <div class="phase-pill pp1 active" onclick="jumpToPhase(1)">
+      <div class="phase-pill-num">PHASE 1</div>
+      <div class="phase-pill-name">AutoCAD Electrical</div>
+      <div class="phase-pill-dates">Jun 16 – Jul 5 · 20 days</div>
+    </div>
+    <div class="phase-pill pp2" onclick="jumpToPhase(2)">
+      <div class="phase-pill-num">PHASE 2</div>
+      <div class="phase-pill-name">PLC Programming</div>
+      <div class="phase-pill-dates">Jul 6 – Aug 4 · 30 days</div>
+    </div>
+    <div class="phase-pill pp3" onclick="jumpToPhase(3)">
+      <div class="phase-pill-num">PHASE 3</div>
+      <div class="phase-pill-name">SCADA / HMI + VFD</div>
+      <div class="phase-pill-dates">Aug 5 – Aug 29 · 25 days</div>
+    </div>
+    <div class="phase-pill pp4" onclick="jumpToPhase(4)">
+      <div class="phase-pill-num">PHASE 4</div>
+      <div class="phase-pill-name">ETAP / Jobs / Resume</div>
+      <div class="phase-pill-dates">Aug 30 – Sep 13 · 15 days</div>
+    </div>
+  </div>
+</div>
+
+<!-- MAIN NAV -->
+<div class="main-nav">
+  <div class="nav-tab active" onclick="switchTab('overview')">📊 Overview</div>
+  <div class="nav-tab" onclick="switchTab('calendar')">📅 Day-by-Day Calendar</div>
+  <div class="nav-tab" onclick="switchTab('resources')">📚 Resources & Videos</div>
+  <div class="nav-tab" onclick="switchTab('projects')">🛠️ Projects to Build</div>
+  <div class="nav-tab" onclick="switchTab('certifications')">🏆 Certifications</div>
+  <div class="nav-tab" onclick="switchTab('resume')">📄 Resume Builder</div>
+  <div class="nav-tab" onclick="switchTab('jobs')">💼 Target Jobs</div>
+</div>
+
+<!-- CONTENT -->
+<div class="content">
+
+<!-- ========== OVERVIEW TAB ========== -->
+<div class="tab-panel active" id="tab-overview">
+
+  <div class="guarantee-banner">
+    <div class="gb-icon">🎯</div>
+    <div>
+      <div class="gb-title">90-Day Placement Guarantee Framework</div>
+      <div class="gb-text">This roadmap is built around the exact skill stack — AutoCAD Electrical + PLC + SCADA + VFD + ETAP — that appears in Maharashtra automation job listings. Your ABB internship is already on the resume. Complete 80%+ of this roadmap and you will have 5 real projects, 2 certifications, and a recruiter-ready resume targeting Pune, Nashik, Nagpur, Mumbai roles paying ₹3–6 LPA.</div>
+    </div>
+  </div>
+
+  <div class="stats-row">
+    <div class="stat-card">
+      <div class="stat-n" style="color: var(--accent)">90</div>
+      <div class="stat-l">Total Days</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-n" style="color: var(--p2)">5</div>
+      <div class="stat-l">Core Skills</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-n" style="color: var(--gold)">8</div>
+      <div class="stat-l">Projects to Build</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-n" style="color: var(--purple)">4</div>
+      <div class="stat-l">Certifications</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-n" style="color: var(--green)">₹0</div>
+      <div class="stat-l">Min Cost to Start</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-n" style="color: var(--orange)">6h</div>
+      <div class="stat-l">Daily Study Time</div>
+    </div>
+  </div>
+
+  <div class="master-progress">
+    <div class="mp-header">
+      <div class="mp-title">Overall Roadmap Progress</div>
+      <div class="mp-pct" id="master-pct">0%</div>
+    </div>
+    <div class="mp-bar-bg"><div class="mp-bar-fill" id="master-bar"></div></div>
+    <div class="mp-phases">
+      <div class="mp-phase-seg" style="background: var(--p1); opacity: 0.5;"></div>
+      <div class="mp-phase-seg" style="background: var(--p1); opacity: 0.5;"></div>
+      <div class="mp-phase-seg" style="background: var(--p2); opacity: 0.5;"></div>
+      <div class="mp-phase-seg" style="background: var(--p2); opacity: 0.5;"></div>
+      <div class="mp-phase-seg" style="background: var(--p2); opacity: 0.5;"></div>
+      <div class="mp-phase-seg" style="background: var(--p3); opacity: 0.5;"></div>
+      <div class="mp-phase-seg" style="background: var(--p3); opacity: 0.5;"></div>
+      <div class="mp-phase-seg" style="background: var(--p4); opacity: 0.5;"></div>
+    </div>
+  </div>
+
+  <div class="progress-grid">
+    <div class="progress-card">
+      <div class="progress-card-title">Skill Mastery Tracker</div>
+      <div class="skill-progress-row">
+        <div class="sp-label">AutoCAD Electrical</div>
+        <div class="sp-bar-bg"><div class="sp-bar-fill" style="width: 0%; background: var(--p1);" id="bar-autocad"></div></div>
+        <div class="sp-pct" id="pct-autocad">0%</div>
+      </div>
+      <div class="skill-progress-row">
+        <div class="sp-label">PLC Programming</div>
+        <div class="sp-bar-bg"><div class="sp-bar-fill" style="width: 0%; background: var(--p2);" id="bar-plc"></div></div>
+        <div class="sp-pct" id="pct-plc">0%</div>
+      </div>
+      <div class="skill-progress-row">
+        <div class="sp-label">SCADA / HMI</div>
+        <div class="sp-bar-bg"><div class="sp-bar-fill" style="width: 0%; background: var(--p3);" id="bar-scada"></div></div>
+        <div class="sp-pct" id="pct-scada">0%</div>
+      </div>
+      <div class="skill-progress-row">
+        <div class="sp-label">VFD Drives</div>
+        <div class="sp-bar-bg"><div class="sp-bar-fill" style="width: 0%; background: var(--orange);" id="bar-vfd"></div></div>
+        <div class="sp-pct" id="pct-vfd">0%</div>
+      </div>
+      <div class="skill-progress-row">
+        <div class="sp-label">ETAP / EPLAN</div>
+        <div class="sp-bar-bg"><div class="sp-bar-fill" style="width: 0%; background: var(--purple);" id="bar-etap"></div></div>
+        <div class="sp-pct" id="pct-etap">0%</div>
+      </div>
+    </div>
+
+    <div class="progress-card">
+      <div class="progress-card-title">Daily Schedule (6 Hours)</div>
+      <div class="schedule-row">
+        <div class="sched-time">9:00 – 11:00</div>
+        <div class="sched-body">
+          <div class="sched-task">📹 Video learning + theory</div>
+          <div class="sched-note">YouTube / Coursera / NPTEL — current day's topic</div>
+        </div>
+      </div>
+      <div class="schedule-row">
+        <div class="sched-time">11:00 – 11:15</div>
+        <div class="sched-body">
+          <div class="sched-task">☕ Break</div>
+        </div>
+      </div>
+      <div class="schedule-row">
+        <div class="sched-time">11:15 – 1:15</div>
+        <div class="sched-body">
+          <div class="sched-task">🛠️ Hands-on software practice</div>
+          <div class="sched-note">AutoCAD / TIA Portal / WinCC / ETAP — do, don't just watch</div>
+        </div>
+      </div>
+      <div class="schedule-row">
+        <div class="sched-time">2:00 – 4:00</div>
+        <div class="sched-body">
+          <div class="sched-task">📋 Project work / revision</div>
+          <div class="sched-note">Build the week's project milestone, revise notes</div>
+        </div>
+      </div>
+      <div class="schedule-row">
+        <div class="sched-time">4:00 – 5:00</div>
+        <div class="sched-body">
+          <div class="sched-task">💬 LinkedIn / Job portals</div>
+          <div class="sched-note">Naukri.com, LinkedIn — update profile, apply, network</div>
+        </div>
+      </div>
+      <div class="schedule-row">
+        <div class="sched-time">Evening</div>
+        <div class="sched-body">
+          <div class="sched-task">📖 Read 1 article / datasheet</div>
+          <div class="sched-note">ABB/Siemens product manuals, PLC forums, Electrical4U</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="phase-overview">
+    <div class="phase-card" onclick="jumpToPhase(1)" style="border-color: rgba(59,130,246,0.3)">
+      <div class="phase-card-header">
+        <div class="phase-dot" style="background: var(--p1);"></div>
+        <div class="phase-card-title" style="color: #93C5FD">Phase 1 — AutoCAD Electrical</div>
+        <div class="phase-card-dates">Jun 16 – Jul 5</div>
+      </div>
+      <div style="font-size: 13px; color: var(--text3); margin-bottom: 8px;">20 days · ⭐ Must-Have Skill #1 · Appears in 90% of Maharashtra panel/automation job listings</div>
+      <div class="phase-skills">
+        <span class="phase-skill-chip" style="background: rgba(59,130,246,0.1); border-color: rgba(59,130,246,0.3); color: #93C5FD;">Wiring Diagrams</span>
+        <span class="phase-skill-chip" style="background: rgba(59,130,246,0.1); border-color: rgba(59,130,246,0.3); color: #93C5FD;">SLD (Single Line)</span>
+        <span class="phase-skill-chip" style="background: rgba(59,130,246,0.1); border-color: rgba(59,130,246,0.3); color: #93C5FD;">Panel Layouts</span>
+        <span class="phase-skill-chip" style="background: rgba(59,130,246,0.1); border-color: rgba(59,130,246,0.3); color: #93C5FD;">BOQ / BOM</span>
+        <span class="phase-skill-chip" style="background: rgba(59,130,246,0.1); border-color: rgba(59,130,246,0.3); color: #93C5FD;">IEC Symbols</span>
+        <span class="phase-skill-chip" style="background: rgba(59,130,246,0.1); border-color: rgba(59,130,246,0.3); color: #93C5FD;">PDF Export</span>
+      </div>
+      <div style="margin-top: 12px; font-size: 12px; color: var(--p1);">🎯 Project: Motor Starter Panel + Factory SLD</div>
+    </div>
+
+    <div class="phase-card" onclick="jumpToPhase(2)" style="border-color: rgba(16,185,129,0.3)">
+      <div class="phase-card-header">
+        <div class="phase-dot" style="background: var(--p2);"></div>
+        <div class="phase-card-title" style="color: #6EE7B7">Phase 2 — PLC Programming</div>
+        <div class="phase-card-dates">Jul 6 – Aug 4</div>
+      </div>
+      <div style="font-size: 13px; color: var(--text3); margin-bottom: 8px;">30 days · ⭐ Must-Have Skill #2 · Siemens S7-1200 dominant in Pune/Nashik industrial belt</div>
+      <div class="phase-skills">
+        <span class="phase-skill-chip" style="background: rgba(16,185,129,0.1); border-color: rgba(16,185,129,0.3); color: #6EE7B7;">Ladder Logic</span>
+        <span class="phase-skill-chip" style="background: rgba(16,185,129,0.1); border-color: rgba(16,185,129,0.3); color: #6EE7B7;">TIA Portal</span>
+        <span class="phase-skill-chip" style="background: rgba(16,185,129,0.1); border-color: rgba(16,185,129,0.3); color: #6EE7B7;">Siemens S7-1200</span>
+        <span class="phase-skill-chip" style="background: rgba(16,185,129,0.1); border-color: rgba(16,185,129,0.3); color: #6EE7B7;">FBD / STL</span>
+        <span class="phase-skill-chip" style="background: rgba(16,185,129,0.1); border-color: rgba(16,185,129,0.3); color: #6EE7B7;">Timers/Counters</span>
+        <span class="phase-skill-chip" style="background: rgba(16,185,129,0.1); border-color: rgba(16,185,129,0.3); color: #6EE7B7;">HMI Basic</span>
+      </div>
+      <div style="margin-top: 12px; font-size: 12px; color: var(--p2);">🎯 Projects: Conveyor Logic + Traffic Light + Bottle Fill Sequence</div>
+    </div>
+
+    <div class="phase-card" onclick="jumpToPhase(3)" style="border-color: rgba(245,158,11,0.3)">
+      <div class="phase-card-header">
+        <div class="phase-dot" style="background: var(--p3);"></div>
+        <div class="phase-card-title" style="color: #FCD34D">Phase 3 — SCADA / HMI + VFD</div>
+        <div class="phase-card-dates">Aug 5 – Aug 29</div>
+      </div>
+      <div style="font-size: 13px; color: var(--text3); margin-bottom: 8px;">25 days · Skills #3 & #4 combined · Every Maharashtra automation role mentions these</div>
+      <div class="phase-skills">
+        <span class="phase-skill-chip" style="background: rgba(245,158,11,0.1); border-color: rgba(245,158,11,0.3); color: #FCD34D;">WinCC (Siemens)</span>
+        <span class="phase-skill-chip" style="background: rgba(245,158,11,0.1); border-color: rgba(245,158,11,0.3); color: #FCD34D;">Ignition SCADA</span>
+        <span class="phase-skill-chip" style="background: rgba(245,158,11,0.1); border-color: rgba(245,158,11,0.3); color: #FCD34D;">HMI Screens</span>
+        <span class="phase-skill-chip" style="background: rgba(245,158,11,0.1); border-color: rgba(245,158,11,0.3); color: #FCD34D;">ABB VFD (ACS880)</span>
+        <span class="phase-skill-chip" style="background: rgba(245,158,11,0.1); border-color: rgba(245,158,11,0.3); color: #FCD34D;">VFD Wiring</span>
+        <span class="phase-skill-chip" style="background: rgba(245,158,11,0.1); border-color: rgba(245,158,11,0.3); color: #FCD34D;">PID Control</span>
+      </div>
+      <div style="margin-top: 12px; font-size: 12px; color: var(--p3);">🎯 Projects: SCADA Water Plant + VFD Motor Speed Control Panel</div>
+    </div>
+
+    <div class="phase-card" onclick="jumpToPhase(4)" style="border-color: rgba(139,92,246,0.3)">
+      <div class="phase-card-header">
+        <div class="phase-dot" style="background: var(--p4);"></div>
+        <div class="phase-card-title" style="color: #C4B5FD">Phase 4 — ETAP + Job Sprint</div>
+        <div class="phase-card-dates">Aug 30 – Sep 13</div>
+      </div>
+      <div style="font-size: 13px; color: var(--text3); margin-bottom: 8px;">15 days · Skill #5 + Resume polish + Mock interviews + Job applications</div>
+      <div class="phase-skills">
+        <span class="phase-skill-chip" style="background: rgba(139,92,246,0.1); border-color: rgba(139,92,246,0.3); color: #C4B5FD;">ETAP basics</span>
+        <span class="phase-skill-chip" style="background: rgba(139,92,246,0.1); border-color: rgba(139,92,246,0.3); color: #C4B5FD;">Load Flow</span>
+        <span class="phase-skill-chip" style="background: rgba(139,92,246,0.1); border-color: rgba(139,92,246,0.3); color: #C4B5FD;">Resume Finalized</span>
+        <span class="phase-skill-chip" style="background: rgba(139,92,246,0.1); border-color: rgba(139,92,246,0.3); color: #C4B5FD;">50+ Applications</span>
+        <span class="phase-skill-chip" style="background: rgba(139,92,246,0.1); border-color: rgba(139,92,246,0.3); color: #C4B5FD;">Mock Interviews</span>
+      </div>
+      <div style="margin-top: 12px; font-size: 12px; color: var(--p4);">🎯 Goal: 3 interviews booked before Day 90</div>
+    </div>
+  </div>
+
+</div>
+
+<!-- ========== CALENDAR TAB ========== -->
+<div class="tab-panel" id="tab-calendar">
+  <div class="section-title">90-Day Calendar</div>
+  <div class="section-sub">Click any day card to see detailed schedule, resources, and tasks. Mark days as complete to track progress.</div>
+  <div id="calendar-container"></div>
+  <div class="detail-panel" id="detail-panel">
+    <div class="detail-header">
+      <div>
+        <div class="detail-date" id="detail-date"></div>
+        <div class="detail-title" id="detail-title"></div>
+        <div class="detail-meta" id="detail-meta"></div>
+      </div>
+      <button class="close-btn" onclick="closeDetail()">✕ Close</button>
+    </div>
+    <div class="detail-grid">
+      <div>
+        <div class="detail-block">
+          <div class="detail-block-label">📅 Today's Schedule</div>
+          <div id="detail-schedule"></div>
+        </div>
+        <div class="detail-block">
+          <div class="detail-block-label">✅ Checklist</div>
+          <div id="detail-checklist"></div>
+        </div>
+      </div>
+      <div>
+        <div class="detail-block">
+          <div class="detail-block-label">📚 Resources</div>
+          <div id="detail-resources"></div>
+        </div>
+        <div class="detail-block">
+          <div class="detail-block-label">📝 Notes</div>
+          <div id="detail-notes" style="font-size: 13px; color: var(--text2); line-height: 1.6;"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ========== RESOURCES TAB ========== -->
+<div class="tab-panel" id="tab-resources">
+  <div class="section-title">Complete Resource Library</div>
+  <div class="section-sub">Every resource you need — sorted by skill. Free first, paid when worth it.</div>
+
+  <div class="resources-grid">
+
+    <div class="resource-card">
+      <div class="rc-header">
+        <div class="rc-icon">📐</div>
+        <div>
+          <div class="rc-title" style="color: #93C5FD">AutoCAD Electrical</div>
+          <div class="rc-sub">Phase 1 · Jun 16 – Jul 5</div>
+        </div>
+      </div>
+      <div class="rc-item">
+        <span class="rc-tag rc-tag-free">FREE</span>
+        <div>
+          <div class="rc-name">AutoCAD Electrical Hindi Full Course</div>
+          <div class="rc-desc">Search YouTube: "AutoCAD Electrical Tutorial Hindi 2024" — 7+ hour playlist by Engineering Wale or Manish Electrical. Best free resource in Hindi.</div>
+        </div>
+      </div>
+      <div class="rc-item">
+        <span class="rc-tag rc-tag-free">FREE</span>
+        <div>
+          <div class="rc-name">Autodesk Education License</div>
+          <div class="rc-desc">education.autodesk.com — Free 1-year full AutoCAD Electrical license for students. Use your college email. No cost.</div>
+        </div>
+      </div>
+      <div class="rc-item">
+        <span class="rc-tag rc-tag-free">FREE</span>
+        <div>
+          <div class="rc-name">Autodesk Official Tutorials</div>
+          <div class="rc-desc">help.autodesk.com/view/ACELEC — Official Autodesk learning videos, completely free. Cover all core tools.</div>
+        </div>
+      </div>
+      <div class="rc-item">
+        <span class="rc-tag rc-tag-paid">PAID</span>
+        <div>
+          <div class="rc-name">Udemy: AutoCAD Electrical for Engineers</div>
+          <div class="rc-desc">Search "AutoCAD Electrical" on Udemy. Buy during sale (₹499–599). Structured, project-based. Best paid option.</div>
+        </div>
+      </div>
+      <div class="rc-item">
+        <span class="rc-tag rc-tag-free">FREE</span>
+        <div>
+          <div class="rc-name">IEC 60617 Symbol Standard</div>
+          <div class="rc-desc">Download IEC standard symbol guide — Google "IEC 60617 electrical symbols PDF free". Know the standard interviewers test.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="resource-card">
+      <div class="rc-header">
+        <div class="rc-icon">🖥️</div>
+        <div>
+          <div class="rc-title" style="color: #6EE7B7">PLC Programming</div>
+          <div class="rc-sub">Phase 2 · Jul 6 – Aug 4</div>
+        </div>
+      </div>
+      <div class="rc-item">
+        <span class="rc-tag rc-tag-free">FREE</span>
+        <div>
+          <div class="rc-name">Siemens TIA Portal Trial</div>
+          <div class="rc-desc">support.industry.siemens.com — Download TIA Portal V17 trial (free, 21-day, renewable). Industry-standard software for S7-1200/S7-300.</div>
+        </div>
+      </div>
+      <div class="rc-item">
+        <span class="rc-tag rc-tag-free">FREE</span>
+        <div>
+          <div class="rc-name">RealPars PLC Courses</div>
+          <div class="rc-desc">realpars.com — Best English PLC tutorials online. Free tier covers Ladder Logic basics, Siemens, Allen Bradley. Very practical.</div>
+        </div>
+      </div>
+      <div class="rc-item">
+        <span class="rc-tag rc-tag-free">FREE</span>
+        <div>
+          <div class="rc-name">PLC Programming Hindi YouTube</div>
+          <div class="rc-desc">Search "PLC Programming TIA Portal Hindi" — channels like "Electrical Dost" and "Learn PLC Hindi" have full free playlists in Hindi.</div>
+        </div>
+      </div>
+      <div class="rc-item">
+        <span class="rc-tag rc-tag-free">FREE</span>
+        <div>
+          <div class="rc-name">Factory I/O (Free Trial)</div>
+          <div class="rc-desc">factoryio.com — 3D PLC simulation software. Connect your TIA Portal to virtual conveyors, pumps, sensors. Makes practice real.</div>
+        </div>
+      </div>
+      <div class="rc-item">
+        <span class="rc-tag rc-tag-free">FREE</span>
+        <div>
+          <div class="rc-name">NPTEL: Industrial Automation</div>
+          <div class="rc-desc">swayam.gov.in — Search "Industrial Automation and Control" — IIT course, free, with optional paid certificate (₹1000). Great for theory.</div>
+        </div>
+      </div>
+      <div class="rc-item">
+        <span class="rc-tag rc-tag-paid">PAID</span>
+        <div>
+          <div class="rc-name">Udemy: Siemens PLC S7-1200 Complete Course</div>
+          <div class="rc-desc">Most popular PLC course on Udemy. 20+ hours. Buy at sale price ₹499. Covers TIA Portal, HMI, SCADA basics together.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="resource-card">
+      <div class="rc-header">
+        <div class="rc-icon">📊</div>
+        <div>
+          <div class="rc-title" style="color: #FCD34D">SCADA / HMI</div>
+          <div class="rc-sub">Phase 3 · Aug 5 – Aug 21</div>
+        </div>
+      </div>
+      <div class="rc-item">
+        <span class="rc-tag rc-tag-free">FREE</span>
+        <div>
+          <div class="rc-name">Ignition SCADA (Free Designer)</div>
+          <div class="rc-desc">inductiveautomation.com — Download Ignition 8.1 free. Industry-standard SCADA used across India. Full-featured trial, no time limit in designer mode.</div>
+        </div>
+      </div>
+      <div class="rc-item">
+        <span class="rc-tag rc-tag-free">FREE</span>
+        <div>
+          <div class="rc-name">Ignition University</div>
+          <div class="rc-desc">inductiveuniversity.com — Free official Ignition training. 100+ video lessons covering Tags, HMI screens, SQL, alarming. Get free certificate.</div>
+        </div>
+      </div>
+      <div class="rc-item">
+        <span class="rc-tag rc-tag-free">FREE</span>
+        <div>
+          <div class="rc-name">Siemens WinCC (TIA Portal)</div>
+          <div class="rc-desc">Included in TIA Portal trial. WinCC Basic for HMI screens. Use with S7-1200. Practice building process mimic screens.</div>
+        </div>
+      </div>
+      <div class="rc-item">
+        <span class="rc-tag rc-tag-free">FREE</span>
+        <div>
+          <div class="rc-name">SCADA Hindi YouTube Series</div>
+          <div class="rc-desc">Search "SCADA WinCC Hindi" on YouTube. Channels like "Automation Wale" cover WinCC step by step in Hindi for free.</div>
+        </div>
+      </div>
+      <div class="rc-item">
+        <span class="rc-tag rc-tag-cert">CERT</span>
+        <div>
+          <div class="rc-name">Ignition Core Certification</div>
+          <div class="rc-desc">Free exam after completing Ignition University. Well-recognized by Indian SCADA employers. Adds major resume value.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="resource-card">
+      <div class="rc-header">
+        <div class="rc-icon">⚡</div>
+        <div>
+          <div class="rc-title" style="color: #FB923C">VFD (Variable Frequency Drives)</div>
+          <div class="rc-sub">Phase 3 · Aug 18 – Aug 29</div>
+        </div>
+      </div>
+      <div class="rc-item">
+        <span class="rc-tag rc-tag-free">FREE</span>
+        <div>
+          <div class="rc-name">ABB ACS880 Drive Manual</div>
+          <div class="rc-desc">new.abb.com — Download ACS880 user manual free. You already know ABB from internship — this is your edge. Study control panel, parameter groups.</div>
+        </div>
+      </div>
+      <div class="rc-item">
+        <span class="rc-tag rc-tag-free">FREE</span>
+        <div>
+          <div class="rc-name">ABB Learning Center</div>
+          <div class="rc-desc">new.abb.com/drives/learning — ABB's own free training videos on drives. Motor control, commissioning, wiring. Use your ABB internship connection to access deeper content.</div>
+        </div>
+      </div>
+      <div class="rc-item">
+        <span class="rc-tag rc-tag-free">FREE</span>
+        <div>
+          <div class="rc-name">VFD Hindi YouTube</div>
+          <div class="rc-desc">Search "VFD Drive Working Hindi" — excellent explainers by "Electrical Dost", "Vidya Sagar Electronics". Cover V/f control, vector control, wiring.</div>
+        </div>
+      </div>
+      <div class="rc-item">
+        <span class="rc-tag rc-tag-free">FREE</span>
+        <div>
+          <div class="rc-name">Siemens SINAMICS Documentation</div>
+          <div class="rc-desc">support.industry.siemens.com — Siemens G120 VFD docs. Siemens VFDs are common in Maharashtra plants. Download commissioning guide.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="resource-card">
+      <div class="rc-header">
+        <div class="rc-icon">🔬</div>
+        <div>
+          <div class="rc-title" style="color: #C4B5FD">ETAP / EPLAN</div>
+          <div class="rc-sub">Phase 4 · Aug 30 – Sep 7</div>
+        </div>
+      </div>
+      <div class="rc-item">
+        <span class="rc-tag rc-tag-free">FREE</span>
+        <div>
+          <div class="rc-name">ETAP Student Version</div>
+          <div class="rc-desc">etap.com/students — Free ETAP student license. Limited but covers load flow, short circuit analysis — exactly what interviews test. Register with college email.</div>
+        </div>
+      </div>
+      <div class="rc-item">
+        <span class="rc-tag rc-tag-free">FREE</span>
+        <div>
+          <div class="rc-name">ETAP YouTube Hindi Tutorials</div>
+          <div class="rc-desc">Search "ETAP Tutorial Hindi" — 5-8 hour free playlist covering load flow, short circuit, arc flash. EPC/power sector interviews ask these.</div>
+        </div>
+      </div>
+      <div class="rc-item">
+        <span class="rc-tag rc-tag-free">FREE</span>
+        <div>
+          <div class="rc-name">EPLAN Electric P8 Trial</div>
+          <div class="rc-desc">eplan.com — 30-day free trial of EPLAN P8. Used in panel design + EPC companies. Alternative to AutoCAD Electrical in some firms.</div>
+        </div>
+      </div>
+      <div class="rc-item">
+        <span class="rc-tag rc-tag-free">FREE</span>
+        <div>
+          <div class="rc-name">NPTEL: Power System Analysis</div>
+          <div class="rc-desc">swayam.gov.in — IIT power systems course, free. Gives the theory behind ETAP simulations. Helps answer "why" in interviews.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="resource-card">
+      <div class="rc-header">
+        <div class="rc-icon">💼</div>
+        <div>
+          <div class="rc-title" style="color: #34D399">Job Hunting Resources</div>
+          <div class="rc-sub">Phase 4 · Sep 1 – Sep 13</div>
+        </div>
+      </div>
+      <div class="rc-item">
+        <span class="rc-tag rc-tag-free">FREE</span>
+        <div>
+          <div class="rc-name">Naukri.com Electrical Engineering</div>
+          <div class="rc-desc">naukri.com — Search "PLC SCADA fresher Pune Nashik". Set job alerts. Upload updated resume by Week 10. Apply to 5+ jobs daily in Phase 4.</div>
+        </div>
+      </div>
+      <div class="rc-item">
+        <span class="rc-tag rc-tag-free">FREE</span>
+        <div>
+          <div class="rc-name">LinkedIn Jobs (Maharashtra)</div>
+          <div class="rc-desc">linkedin.com/jobs — Filter: Electrical Engineer, Entry Level, Pune / Nashik / Mumbai / Nagpur. Connect with recruiters at Siemens, ABB, L&T, Schneider.</div>
+        </div>
+      </div>
+      <div class="rc-item">
+        <span class="rc-tag rc-tag-free">FREE</span>
+        <div>
+          <div class="rc-name">Indeed Automation Fresher Jobs</div>
+          <div class="rc-desc">indeed.com — Search "automation engineer fresher Maharashtra". Set email alerts for "PLC SCADA fresher" and "AutoCAD Electrical fresher".</div>
+        </div>
+      </div>
+      <div class="rc-item">
+        <span class="rc-tag rc-tag-free">FREE</span>
+        <div>
+          <div class="rc-name">Company Career Pages</div>
+          <div class="rc-desc">L&T, Siemens India, ABB India, Schneider Electric, Havells, BHEL, Thermax Pune, Forbes Marshall Pune — bookmark careers pages and check weekly.</div>
+        </div>
+      </div>
+      <div class="rc-item">
+        <span class="rc-tag rc-tag-free">FREE</span>
+        <div>
+          <div class="rc-name">Interview Questions: PLC/SCADA</div>
+          <div class="rc-desc">Search "PLC interview questions for freshers PDF" and "SCADA interview questions electrical engineer". Electrical4U.com and InstrumentationTools.com are excellent.</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ========== PROJECTS TAB ========== -->
+<div class="tab-panel" id="tab-projects">
+  <div class="section-title">8 Portfolio Projects</div>
+  <div class="section-sub">These projects go directly on your resume. Each is buildable with free software. Screenshots + PDF exports = portfolio.</div>
+
+  <div class="projects-grid">
+
+    <div class="project-card">
+      <div class="pc-header">
+        <div class="pc-num" style="background: rgba(59,130,246,0.15); color: #93C5FD;">P1</div>
+        <div>
+          <div class="pc-title">DOL + Star-Delta Motor Starter Panel</div>
+          <div class="pc-phase" style="color: #93C5FD;">Phase 1 · AutoCAD Electrical · Week 1–2</div>
+        </div>
+        <div class="pc-week">Days 1–10</div>
+      </div>
+      <div class="pc-desc">Draw a complete Direct-On-Line and Star-Delta motor starter panel in AutoCAD Electrical. Include the control circuit (push buttons, contactors, overload relay), power circuit, and panel layout with DIN rail arrangement. Export as professional PDF. This is literally asked in every panel design interview.</div>
+      <ul class="pc-steps">
+        <li class="pc-step"><span class="pc-step-n">1</span>Set up AutoCAD Electrical project with IEC symbols library</li>
+        <li class="pc-step"><span class="pc-step-n">2</span>Draw DOL starter schematic: L1/L2/L3, main contactor (KM1), overload relay (F2), control circuit with start/stop buttons</li>
+        <li class="pc-step"><span class="pc-step-n">3</span>Draw Star-Delta starter: timer relay (KT), star contactor (KM2), delta contactor (KM3), interlocking</li>
+        <li class="pc-step"><span class="pc-step-n">4</span>Create panel layout drawing: arrange MCB, contactors, relay on DIN rail</li>
+        <li class="pc-step"><span class="pc-step-n">5</span>Generate Bill of Materials (BOM) from AutoCAD Electrical</li>
+        <li class="pc-step"><span class="pc-step-n">6</span>Export to PDF, add title block with your name and date</li>
+      </ul>
+      <div class="pc-chips">
+        <span class="pc-chip">AutoCAD Electrical</span>
+        <span class="pc-chip">IEC Symbols</span>
+        <span class="pc-chip">Panel Layout</span>
+        <span class="pc-chip">BOM</span>
+        <span class="pc-chip">Motor Starters</span>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="pc-header">
+        <div class="pc-num" style="background: rgba(59,130,246,0.15); color: #93C5FD;">P2</div>
+        <div>
+          <div class="pc-title">Factory Single Line Diagram (SLD)</div>
+          <div class="pc-phase" style="color: #93C5FD;">Phase 1 · AutoCAD Electrical · Week 2–3</div>
+        </div>
+        <div class="pc-week">Days 8–18</div>
+      </div>
+      <div class="pc-desc">Draw a complete factory substation SLD in AutoCAD Electrical showing HT/LT supply, transformers, bus bars, feeder panels, and load distribution. Redraw the SLD you saw at ABB during your internship (your memory + notes). This directly validates your ABB experience on your resume.</div>
+      <ul class="pc-steps">
+        <li class="pc-step"><span class="pc-step-n">1</span>Draw HT side: 11kV incoming, surge arrester, HT metering panel</li>
+        <li class="pc-step"><span class="pc-step-n">2</span>Draw transformer: 11kV/433V, 250 kVA or 500 kVA with vector group</li>
+        <li class="pc-step"><span class="pc-step-n">3</span>Draw LT side: APFC panel, main LT panel, bus bars</li>
+        <li class="pc-step"><span class="pc-step-n">4</span>Add feeders: MCC panels, lighting DB, UPS, emergency supply</li>
+        <li class="pc-step"><span class="pc-step-n">5</span>Add cable sizes, protection relay ratings, kVA/kW annotations</li>
+        <li class="pc-step"><span class="pc-step-n">6</span>Generate complete drawing set with title block, revision box</li>
+      </ul>
+      <div class="pc-chips">
+        <span class="pc-chip">AutoCAD Electrical</span>
+        <span class="pc-chip">SLD</span>
+        <span class="pc-chip">HT/LT Systems</span>
+        <span class="pc-chip">Substation</span>
+        <span class="pc-chip">ABB Knowledge</span>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="pc-header">
+        <div class="pc-num" style="background: rgba(16,185,129,0.15); color: #6EE7B7;">P3</div>
+        <div>
+          <div class="pc-title">Conveyor Belt Automation (PLC Ladder Logic)</div>
+          <div class="pc-phase" style="color: #6EE7B7;">Phase 2 · Siemens TIA Portal · Week 4–5</div>
+        </div>
+        <div class="pc-week">Days 22–35</div>
+      </div>
+      <div class="pc-desc">Program a 3-belt conveyor system in Siemens TIA Portal with safety interlocking — each belt only starts if the downstream belt is running, all stop on emergency. This is the #1 PLC project asked about in Maharashtra automation interviews. Use Factory I/O for 3D simulation.</div>
+      <ul class="pc-steps">
+        <li class="pc-step"><span class="pc-step-n">1</span>Design I/O list: 3 motor outputs, 3 sensors, E-Stop, Start/Stop buttons</li>
+        <li class="pc-step"><span class="pc-step-n">2</span>Write Ladder Logic: sequential start (C→B→A), reverse stop (A→B→C)</li>
+        <li class="pc-step"><span class="pc-step-n">3</span>Add E-Stop logic: immediate stop all, latching alarm bit</li>
+        <li class="pc-step"><span class="pc-step-n">4</span>Add jam detection: timer-based sensor monitoring, auto-stop</li>
+        <li class="pc-step"><span class="pc-step-n">5</span>Connect to Factory I/O simulation — test all scenarios</li>
+        <li class="pc-step"><span class="pc-step-n">6</span>Create I/O table + program documentation</li>
+      </ul>
+      <div class="pc-chips">
+        <span class="pc-chip">TIA Portal</span>
+        <span class="pc-chip">Ladder Logic</span>
+        <span class="pc-chip">Interlocking</span>
+        <span class="pc-chip">E-Stop Safety</span>
+        <span class="pc-chip">Factory I/O</span>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="pc-header">
+        <div class="pc-num" style="background: rgba(16,185,129,0.15); color: #6EE7B7;">P4</div>
+        <div>
+          <div class="pc-title">Automatic Liquid Filling Machine (PLC + HMI)</div>
+          <div class="pc-phase" style="color: #6EE7B7;">Phase 2 · TIA Portal + WinCC · Week 6–7</div>
+        </div>
+        <div class="pc-week">Days 36–50</div>
+      </div>
+      <div class="pc-desc">Simulate an automatic bottle filling machine: conveyor brings empty bottle, level sensor detects position, solenoid valve fills to set level, conveyor moves to next. Add HMI screen in WinCC showing current count, batch target, manual override. Demonstrates PLC + HMI integration which every job requires.</div>
+      <ul class="pc-steps">
+        <li class="pc-step"><span class="pc-step-n">1</span>Design sequence: Detect bottle → Open valve → Timer fill → Close valve → Move</li>
+        <li class="pc-step"><span class="pc-step-n">2</span>Program PLC: inputs (sensors), outputs (valve, motor), counters for batch count</li>
+        <li class="pc-step"><span class="pc-step-n">3</span>Add recipe: variable fill time settable via HMI for different bottle sizes</li>
+        <li class="pc-step"><span class="pc-step-n">4</span>Design HMI screen: process mimic, batch counter, setpoint entry, alarm list</li>
+        <li class="pc-step"><span class="pc-step-n">5</span>Link HMI tags to PLC DB variables</li>
+        <li class="pc-step"><span class="pc-step-n">6</span>Test, document, take screenshots for portfolio</li>
+      </ul>
+      <div class="pc-chips">
+        <span class="pc-chip">TIA Portal</span>
+        <span class="pc-chip">WinCC HMI</span>
+        <span class="pc-chip">Sequence Logic</span>
+        <span class="pc-chip">Recipes</span>
+        <span class="pc-chip">Alarms</span>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="pc-header">
+        <div class="pc-num" style="background: rgba(245,158,11,0.15); color: #FCD34D;">P5</div>
+        <div>
+          <div class="pc-title">Water Treatment Plant SCADA Dashboard</div>
+          <div class="pc-phase" style="color: #FCD34D;">Phase 3 · Ignition SCADA · Week 8–9</div>
+        </div>
+        <div class="pc-week">Days 55–67</div>
+      </div>
+      <div class="pc-desc">Build a full SCADA screen for a water treatment plant in Ignition showing pump status, tank levels, flow rates, chlorination levels, alarms, and historical trends. SCADA for utilities (water, power) is a top hiring sector in Maharashtra. Ignition certificate + this project = strong application.</div>
+      <ul class="pc-steps">
+        <li class="pc-step"><span class="pc-step-n">1</span>Design process: Intake → Clarifier → Filter → Chlorination → Clear water tank → Distribution</li>
+        <li class="pc-step"><span class="pc-step-n">2</span>Create Tags in Ignition: tank levels, pump run/stop, flow rate, chlorine ppm, pressure</li>
+        <li class="pc-step"><span class="pc-step-n">3</span>Build process overview screen: piping & instrumentation diagram (P&ID) style mimic</li>
+        <li class="pc-step"><span class="pc-step-n">4</span>Build trend screen: historical level/flow/pressure charts (last 24h, 7 days)</li>
+        <li class="pc-step"><span class="pc-step-n">5</span>Configure alarms: high/low level, pump fault, chlorine out of range</li>
+        <li class="pc-step"><span class="pc-step-n">6</span>Export PDF report — add to GitHub/portfolio</li>
+      </ul>
+      <div class="pc-chips">
+        <span class="pc-chip">Ignition SCADA</span>
+        <span class="pc-chip">P&ID</span>
+        <span class="pc-chip">Trends</span>
+        <span class="pc-chip">Alarms</span>
+        <span class="pc-chip">Tags</span>
+        <span class="pc-chip">Water Utilities</span>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="pc-header">
+        <div class="pc-num" style="background: rgba(249,115,22,0.15); color: #FB923C;">P6</div>
+        <div>
+          <div class="pc-title">VFD Motor Speed Control Panel Design</div>
+          <div class="pc-phase" style="color: #FB923C;">Phase 3 · AutoCAD Electrical + ABB knowledge · Week 10</div>
+        </div>
+        <div class="pc-week">Days 68–75</div>
+      </div>
+      <div class="pc-desc">Design a complete VFD control panel in AutoCAD Electrical featuring an ABB ACS880 drive controlling a 15kW pump motor with speed control via 4-20mA signal from SCADA, with input protection, output filters, bypass contactor, and fault alarm circuit. Combine your AutoCAD + ABB + VFD knowledge here.</div>
+      <ul class="pc-steps">
+        <li class="pc-step"><span class="pc-step-n">1</span>Draw single line: Incoming MCCB → Input reactor → ABB ACS880 → Output filter → Motor</li>
+        <li class="pc-step"><span class="pc-step-n">2</span>Draw control circuit: 4-20mA speed reference, run/stop from PLC DO, fault output relay</li>
+        <li class="pc-step"><span class="pc-step-n">3</span>Draw bypass circuit: manually bypass VFD with contactor for maintenance</li>
+        <li class="pc-step"><span class="pc-step-n">4</span>Draw panel layout: VFD, MCCBs, terminal strips, cable entry</li>
+        <li class="pc-step"><span class="pc-step-n">5</span>List ABB ACS880 parameters: P9.12 (AI speed ref), P10.02 (DI run), P05.01 (fault relay)</li>
+        <li class="pc-step"><span class="pc-step-n">6</span>Generate BOM with model numbers, export drawing set</li>
+      </ul>
+      <div class="pc-chips">
+        <span class="pc-chip">AutoCAD Electrical</span>
+        <span class="pc-chip">ABB ACS880</span>
+        <span class="pc-chip">4-20mA</span>
+        <span class="pc-chip">Panel Layout</span>
+        <span class="pc-chip">VFD Wiring</span>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="pc-header">
+        <div class="pc-num" style="background: rgba(139,92,246,0.15); color: #C4B5FD;">P7</div>
+        <div>
+          <div class="pc-title">Industrial Plant Load Flow Study (ETAP)</div>
+          <div class="pc-phase" style="color: #C4B5FD;">Phase 4 · ETAP Student · Week 11–12</div>
+        </div>
+        <div class="pc-week">Days 78–86</div>
+      </div>
+      <div class="pc-desc">Model a small industrial plant (500 kVA transformer, 4 motor loads, lighting, UPS) in ETAP and run load flow, short circuit, and cable sizing studies. Export the study report. EPC companies (L&T, Tata Projects, KEC International) specifically ask for ETAP knowledge for freshers in power sector roles.</div>
+      <ul class="pc-steps">
+        <li class="pc-step"><span class="pc-step-n">1</span>Model utility source: 11kV grid, transformer 11kV/433V 500kVA</li>
+        <li class="pc-step"><span class="pc-step-n">2</span>Add loads: 4 motors (15kW, 30kW, 45kW, 75kW), lighting (20kW), UPS (10kVA)</li>
+        <li class="pc-step"><span class="pc-step-n">3</span>Run load flow: check bus voltages, loading %, power factor</li>
+        <li class="pc-step"><span class="pc-step-n">4</span>Run short circuit: get fault currents for breaker selection</li>
+        <li class="pc-step"><span class="pc-step-n">5</span>Run cable ampacity: ETAP suggests cable sizes</li>
+        <li class="pc-step"><span class="pc-step-n">6</span>Export 5-page ETAP study report as PDF portfolio piece</li>
+      </ul>
+      <div class="pc-chips">
+        <span class="pc-chip">ETAP</span>
+        <span class="pc-chip">Load Flow</span>
+        <span class="pc-chip">Short Circuit</span>
+        <span class="pc-chip">Cable Sizing</span>
+        <span class="pc-chip">Power Systems</span>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="pc-header">
+        <div class="pc-num" style="background: rgba(139,92,246,0.15); color: #C4B5FD;">P8</div>
+        <div>
+          <div class="pc-title">Complete Automation Portfolio PDF</div>
+          <div class="pc-phase" style="color: #C4B5FD;">Phase 4 · All Tools · Week 12–13</div>
+        </div>
+        <div class="pc-week">Days 85–90</div>
+      </div>
+      <div class="pc-desc">Compile all 7 projects into a single professional PDF portfolio (12–15 pages). Include screenshots, brief explanations, and software versions used. This PDF is what separates you from other freshers — email it with every application. Most freshers have zero portfolio. You will have seven completed projects.</div>
+      <ul class="pc-steps">
+        <li class="pc-step"><span class="pc-step-n">1</span>Title page: Name, Contact, ABB Internship, Skills Summary</li>
+        <li class="pc-step"><span class="pc-step-n">2</span>P1 & P2: AutoCAD Electrical drawings (2 pages, screenshots)</li>
+        <li class="pc-step"><span class="pc-step-n">3</span>P3 & P4: PLC programs — include I/O table + HMI screenshot</li>
+        <li class="pc-step"><span class="pc-step-n">4</span>P5: SCADA dashboard screenshot with explanation</li>
+        <li class="pc-step"><span class="pc-step-n">5</span>P6: VFD panel drawing + parameter list</li>
+        <li class="pc-step"><span class="pc-step-n">6</span>P7: ETAP study summary, key results, transformer loading %</li>
+        <li class="pc-step"><span class="pc-step-n">7</span>Upload to Google Drive — shareable link goes in email signature and resume</li>
+      </ul>
+      <div class="pc-chips">
+        <span class="pc-chip">Portfolio</span>
+        <span class="pc-chip">All 5 Skills</span>
+        <span class="pc-chip">Resume Attachment</span>
+        <span class="pc-chip">Interview Ready</span>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ========== CERTIFICATIONS TAB ========== -->
+<div class="tab-panel" id="tab-certifications">
+  <div class="section-title">Certifications to Earn</div>
+  <div class="section-sub">Target 4 certifications across 90 days. Prioritize free ones. Each adds a line to your resume that screeners search for.</div>
+
+  <div class="cert-grid">
+
+    <div class="cert-card" style="border-color: rgba(16,185,129,0.3)">
+      <div class="cert-icon">🎓</div>
+      <div class="cert-name">Ignition Core Certification</div>
+      <div class="cert-provider" style="color: #6EE7B7;">Inductive Automation · FREE</div>
+      <div class="cert-details">Complete Ignition University online (100+ videos, free). Then take the online exam — free. Certificate recognized by SCADA employers across India. Duration: ~3 weeks of study alongside Phase 3.</div>
+      <span class="cert-when" style="background: rgba(245,158,11,0.15); color: #FCD34D;">📅 Target: Week 9 (Aug 17–21)</span>
+    </div>
+
+    <div class="cert-card" style="border-color: rgba(59,130,246,0.3)">
+      <div class="cert-icon">📜</div>
+      <div class="cert-name">NPTEL Industrial Automation Certificate</div>
+      <div class="cert-provider" style="color: #93C5FD;">IIT via SWAYAM · ₹1,000 for cert</div>
+      <div class="cert-details">Register at swayam.gov.in for "Industrial Automation and Control" or "Electrical Systems Design". Take free, pay ₹1000 only for the official IIT exam + certificate. IIT-branded certificate carries strong weight with Indian employers.</div>
+      <span class="cert-when" style="background: rgba(245,158,11,0.15); color: #FCD34D;">📅 Register: Week 1. Exam: Week 8–10</span>
+    </div>
+
+    <div class="cert-card" style="border-color: rgba(245,158,11,0.3)">
+      <div class="cert-icon">⚡</div>
+      <div class="cert-name">Siemens Sitrain PLC Basics</div>
+      <div class="cert-provider" style="color: #FCD34D;">Siemens Sitrain · Free online modules</div>
+      <div class="cert-details">sitrain.siemens.com — Siemens' own training platform. Free online modules for TIA Portal and S7-1200. Complete "STEP 7 Basic" and "TIA Portal Programming" modules. Siemens completion certificate directly from the manufacturer — highly valued as Siemens dominates Maharashtra automation.</div>
+      <span class="cert-when" style="background: rgba(245,158,11,0.15); color: #FCD34D;">📅 Complete during Phase 2 (Week 5–7)</span>
+    </div>
+
+    <div class="cert-card" style="border-color: rgba(139,92,246,0.3)">
+      <div class="cert-icon">🔬</div>
+      <div class="cert-name">Coursera: Industrial Automation (Duke or Michigan)</div>
+      <div class="cert-provider" style="color: #C4B5FD;">Coursera · Audit FREE · Cert ~₹3,500</div>
+      <div class="cert-details">coursera.org — Search "Industrial Automation" or "PLCs Coursera". Audit for free (no certificate) or pay for certificate. Duke University's IoT and automation specialization is top-rated. Certificate optional — the knowledge is what matters most here.</div>
+      <span class="cert-when" style="background: rgba(245,158,11,0.15); color: #FCD34D;">📅 Complete during Phase 2–3 (Jul–Aug)</span>
+    </div>
+
+    <div class="cert-card" style="border-color: rgba(249,115,22,0.3)">
+      <div class="cert-icon">🏭</div>
+      <div class="cert-name">ABB Drive Academy (Bonus)</div>
+      <div class="cert-provider" style="color: #FB923C;">ABB · Free online modules</div>
+      <div class="cert-details">new.abb.com/drives/training — ABB's Drive Academy has free online learning modules on drives, installation, commissioning. Since you interned at ABB, contact your ABB supervisor and ask if they can enroll you in any ABB internal training. This could be a golden door-opener.</div>
+      <span class="cert-when" style="background: rgba(245,158,11,0.15); color: #FCD34D;">📅 Complete during Phase 3 VFD weeks</span>
+    </div>
+
+    <div class="cert-card" style="border-color: rgba(52,211,153,0.3)">
+      <div class="cert-icon">💼</div>
+      <div class="cert-name">LinkedIn Learning: AutoCAD Essential Training</div>
+      <div class="cert-provider" style="color: #34D399;">LinkedIn Learning · 1 month free trial</div>
+      <div class="cert-details">linkedin.com/learning — Start free 1-month trial. Complete "AutoCAD Electrical Essential Training". Certificate appears directly on your LinkedIn profile. Recruiters searching LinkedIn see this badge automatically — very good for visibility.</div>
+      <span class="cert-when" style="background: rgba(245,158,11,0.15); color: #FCD34D;">📅 Complete: Week 2 (Jun 22–28)</span>
+    </div>
+
+  </div>
+</div>
+
+<!-- ========== RESUME TAB ========== -->
+<div class="tab-panel" id="tab-resume">
+  <div class="section-title">Resume Builder</div>
+  <div class="section-sub">Build this resume section by section over 90 days. By Day 90, every line here will be true and verifiable.</div>
+
+  <div class="resume-builder">
+    <div>
+      <div class="resume-section" style="border-color: rgba(59,130,246,0.3)">
+        <div class="rs-title">
+          <div class="rs-dot" style="background: var(--accent)"></div>
+          Technical Skills Section
+        </div>
+        <div class="rs-item"><strong>CAD Software:</strong> AutoCAD Electrical 2024 (Schematic Wiring, Panel Layout, BOM, SLD)</div>
+        <div class="rs-item"><strong>PLC:</strong> Siemens S7-1200 / S7-300, TIA Portal V17, Ladder Logic, FBD, STL, HMI WinCC</div>
+        <div class="rs-item"><strong>SCADA:</strong> Ignition 8.1 (Certified), Siemens WinCC, Tag Management, Alarming, Trends</div>
+        <div class="rs-item"><strong>Drives:</strong> ABB ACS880 / ACS580 VFD, Siemens SINAMICS G120, VFD commissioning, parameter setting</div>
+        <div class="rs-item"><strong>Power Systems:</strong> ETAP (Load Flow, Short Circuit, Cable Sizing), EPLAN Electric P8</div>
+        <div class="rs-item"><strong>Standards:</strong> IEC 60617, IS 3043, IS 732, IS 1646</div>
+        <div class="rs-item"><strong>Tools:</strong> MS Office, AutoCAD 2D, Google Workspace</div>
+      </div>
+
+      <div class="resume-section" style="border-color: rgba(239,68,68,0.3)">
+        <div class="rs-title">
+          <div class="rs-dot" style="background: var(--red)"></div>
+          Experience Section
+        </div>
+        <div class="rs-item"><strong>ABB India Ltd — Internship</strong> [Month Year – Month Year] · [Location]<br>
+          <span style="font-size: 12px; color: var(--text3)">• Gained hands-on exposure to ABB drives (ACS880), MV switchgear, and electrical panel testing<br>
+          • Assisted in [specific task you did at ABB — fill this in]<br>
+          • Documented [specific observation — substation SLD, drive commissioning steps, etc.]</span>
+        </div>
+      </div>
+
+      <div class="resume-section" style="border-color: rgba(16,185,129,0.3)">
+        <div class="rs-title">
+          <div class="rs-dot" style="background: var(--green)"></div>
+          Projects Section (add each as you complete them)
+        </div>
+        <div class="rs-item"><strong>DOL & Star-Delta Motor Starter Panel</strong> · AutoCAD Electrical<br><span style="font-size: 12px; color: var(--text3)">Designed complete motor starter panel with power/control circuits, panel layout, and BOM. Exported professional drawing set as PDF portfolio.</span></div>
+        <div class="rs-item"><strong>Factory SLD (11kV/433V Substation)</strong> · AutoCAD Electrical<br><span style="font-size: 12px; color: var(--text3)">Recreated industrial substation single line diagram with HT/LT equipment, feeder details, and protection relay data.</span></div>
+        <div class="rs-item"><strong>3-Conveyor Interlocked PLC System</strong> · Siemens TIA Portal + Factory I/O<br><span style="font-size: 12px; color: var(--text3)">Programmed automated conveyor with sequential start/stop interlocking, E-stop safety, and jam detection using ladder logic.</span></div>
+        <div class="rs-item"><strong>Automatic Bottle Filling Machine</strong> · TIA Portal + WinCC HMI<br><span style="font-size: 12px; color: var(--text3)">Developed PLC sequence program with batch counter, variable fill recipes, and HMI mimic screen with alarm management.</span></div>
+        <div class="rs-item"><strong>Water Plant SCADA Dashboard</strong> · Ignition SCADA 8.1<br><span style="font-size: 12px; color: var(--text3)">Designed P&ID-style SCADA screen with real-time trends, alarm configuration, and historical reporting for water treatment process.</span></div>
+        <div class="rs-item"><strong>VFD Control Panel Design</strong> · AutoCAD Electrical + ABB ACS880<br><span style="font-size: 12px; color: var(--text3)">Designed 15kW VFD panel with bypass contactor, input protection, 4-20mA speed reference circuit, and parameter documentation.</span></div>
+        <div class="rs-item"><strong>Industrial Plant ETAP Study</strong> · ETAP Student<br><span style="font-size: 12px; color: var(--text3)">Modeled 500kVA plant in ETAP, ran load flow, short circuit, and cable sizing study. Generated 5-page engineering study report.</span></div>
+      </div>
+    </div>
+
+    <div>
+      <div class="resume-section" style="border-color: rgba(245,158,11,0.3)">
+        <div class="rs-title">
+          <div class="rs-dot" style="background: var(--gold)"></div>
+          Certifications Section (earn these during 90 days)
+        </div>
+        <div class="rs-item"><strong>Ignition Core Certification</strong> · Inductive Automation (Certified SCADA Designer)</div>
+        <div class="rs-item"><strong>NPTEL Certificate: Industrial Automation & Control</strong> · IIT via SWAYAM · [Month 2026]</div>
+        <div class="rs-item"><strong>Siemens Sitrain: TIA Portal Programming</strong> · Siemens · [Month 2026]</div>
+        <div class="rs-item"><strong>AutoCAD Electrical Essential Training</strong> · LinkedIn Learning · [Month 2026]</div>
+      </div>
+
+      <div class="resume-section" style="border-color: rgba(139,92,246,0.3)">
+        <div class="rs-title">
+          <div class="rs-dot" style="background: var(--purple)"></div>
+          How to Format & Send
+        </div>
+        <div class="rs-item">Use <strong>Resumeworded.com</strong> or <strong>Overleaf.com</strong> (free) — clean 1-page PDF format. ATS-friendly (no tables, no columns).</div>
+        <div class="rs-item">File name: <strong>Vinayak_[Surname]_EE_Resume_2026.pdf</strong> — recruiters open named files first.</div>
+        <div class="rs-item">Email subject: <strong>"Fresher | PLC SCADA AutoCAD Electrical | ABB Intern | [City]"</strong></div>
+        <div class="rs-item">Always attach <strong>Portfolio PDF link</strong> (Google Drive public link) in the email body. This is your biggest differentiator.</div>
+        <div class="rs-item">LinkedIn: headline should be <strong>"Electrical Engineer | PLC SCADA AutoCAD | ABB Intern | Open to Opportunities"</strong></div>
+        <div class="rs-item">Add portfolio link to LinkedIn <strong>Featured</strong> section — many recruiters check this before calling.</div>
+      </div>
+
+      <div class="resume-section" style="border-color: rgba(6,182,212,0.3)">
+        <div class="rs-title">
+          <div class="rs-dot" style="background: var(--cyan)"></div>
+          Month-by-Month Resume Build Timeline
+        </div>
+        <div class="timeline-row">
+          <div><div class="tl-month">Jun 16</div></div>
+          <div><div class="tl-event">Start resume draft</div><div class="tl-note">Fill in ABB internship details, education, basic skills</div></div>
+        </div>
+        <div class="timeline-row">
+          <div><div class="tl-month">Jul 5</div></div>
+          <div><div class="tl-event">Add P1 + P2 projects</div><div class="tl-note">AutoCAD projects done, add to resume + LinkedIn</div></div>
+        </div>
+        <div class="timeline-row">
+          <div><div class="tl-month">Aug 4</div></div>
+          <div><div class="tl-event">Add P3 + P4 + Siemens cert</div><div class="tl-note">PLC projects done, Siemens Sitrain certificate added</div></div>
+        </div>
+        <div class="timeline-row">
+          <div><div class="tl-month">Aug 21</div></div>
+          <div><div class="tl-event">Add P5 + Ignition cert</div><div class="tl-note">SCADA project + Ignition certification completed</div></div>
+        </div>
+        <div class="timeline-row">
+          <div><div class="tl-month">Aug 29</div></div>
+          <div><div class="tl-event">Add P6 (VFD panel)</div><div class="tl-note">VFD project done, upload to portfolio PDF</div></div>
+        </div>
+        <div class="timeline-row">
+          <div><div class="tl-month">Sep 7</div></div>
+          <div><div class="tl-event">Add P7 (ETAP study)</div><div class="tl-note">ETAP project done, portfolio PDF fully compiled</div></div>
+        </div>
+        <div class="timeline-row">
+          <div><div class="tl-month">Sep 10</div></div>
+          <div><div class="tl-event">Resume FINAL</div><div class="tl-note">Final version, proofreading complete, applications go out</div></div>
+        </div>
+        <div class="timeline-row">
+          <div><div class="tl-month">Sep 13</div></div>
+          <div><div class="tl-event">Day 90 — Apply daily</div><div class="tl-note">Target: 3 interviews scheduled, 50+ applications sent</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ========== JOBS TAB ========== -->
+<div class="tab-panel" id="tab-jobs">
+  <div class="section-title">Target Jobs in Maharashtra</div>
+  <div class="section-sub">These are the specific roles your 90-day skillset is built to match. Apply to all of them by Day 90.</div>
+
+  <div class="job-grid">
+    <div class="job-card" style="border-color: rgba(59,130,246,0.3)">
+      <div class="job-role">Automation / Service Engineer (Fresher)</div>
+      <div class="job-salary">₹3.0 – 4.5 LPA</div>
+      <div class="job-companies">Siemens India, ABB India, Schneider Electric, Honeywell</div>
+      <div class="job-skills">
+        <span class="job-skill">PLC</span><span class="job-skill">SCADA</span><span class="job-skill">HMI</span><span class="job-skill">AutoCAD</span><span class="job-skill">VFD</span>
+      </div>
+    </div>
+    <div class="job-card" style="border-color: rgba(16,185,129,0.3)">
+      <div class="job-role">Panel Design Engineer</div>
+      <div class="job-salary">₹2.8 – 4.0 LPA</div>
+      <div class="job-companies">Local panel manufacturers Nashik/Pune, L&T, Havells, Legrand</div>
+      <div class="job-skills">
+        <span class="job-skill">AutoCAD Electrical</span><span class="job-skill">Panel Layout</span><span class="job-skill">SLD</span><span class="job-skill">BOM</span>
+      </div>
+    </div>
+    <div class="job-card" style="border-color: rgba(245,158,11,0.3)">
+      <div class="job-role">PLC / SCADA Commissioning Engineer</div>
+      <div class="job-salary">₹3.5 – 5.5 LPA</div>
+      <div class="job-companies">System integrators, Forbes Marshall, Endress+Hauser, Yokogawa</div>
+      <div class="job-skills">
+        <span class="job-skill">PLC</span><span class="job-skill">SCADA</span><span class="job-skill">Commissioning</span><span class="job-skill">Troubleshooting</span>
+      </div>
+    </div>
+    <div class="job-card" style="border-color: rgba(139,92,246,0.3)">
+      <div class="job-role">Electrical Design Engineer (EPC)</div>
+      <div class="job-salary">₹3.0 – 5.0 LPA</div>
+      <div class="job-companies">L&T, Tata Projects, KEC International, Thermax</div>
+      <div class="job-skills">
+        <span class="job-skill">ETAP</span><span class="job-skill">AutoCAD Electrical</span><span class="job-skill">SLD</span><span class="job-skill">Load Flow</span>
+      </div>
+    </div>
+    <div class="job-card" style="border-color: rgba(249,115,22,0.3)">
+      <div class="job-role">Drives & Motors Service Engineer</div>
+      <div class="job-salary">₹3.0 – 4.5 LPA</div>
+      <div class="job-companies">ABB India (priority!), Siemens, Danfoss, WEG, Emerson</div>
+      <div class="job-skills">
+        <span class="job-skill">VFD</span><span class="job-skill">ABB Drives</span><span class="job-skill">Commissioning</span><span class="job-skill">Motor Control</span>
+      </div>
+    </div>
+    <div class="job-card" style="border-color: rgba(6,182,212,0.3)">
+      <div class="job-role">Maintenance / Electrical Officer (Plant)</div>
+      <div class="job-salary">₹2.5 – 4.0 LPA</div>
+      <div class="job-companies">Manufacturing plants — Nashik (Mahindra, Bosch), Pune (Bajaj, TATA)</div>
+      <div class="job-skills">
+        <span class="job-skill">PLC</span><span class="job-skill">VFD</span><span class="job-skill">HMI</span><span class="job-skill">Panel Wiring</span>
+      </div>
+    </div>
+  </div>
+
+  <hr class="divider">
+
+  <div class="section-title" style="font-size: 16px; margin-bottom: 6px;">Job Application Strategy</div>
+  <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 24px;">
+    <div class="resume-section" style="margin-bottom: 0">
+      <div class="rs-title">
+        <div class="rs-dot" style="background: var(--gold)"></div>
+        Week 10–13 Application Plan
+      </div>
+      <div class="rs-item">Apply <strong>5 jobs/day minimum</strong> from Day 78 onward. Don't wait until you're "ready".</div>
+      <div class="rs-item">Set Naukri + LinkedIn alerts: <em>"PLC SCADA Pune"</em>, <em>"AutoCAD Electrical Nashik"</em>, <em>"Automation engineer fresher Maharashtra"</em></div>
+      <div class="rs-item">Use your ABB supervisor as a <strong>reference</strong> — ask them before applying. A reference call from ABB opens doors at Siemens/Schneider.</div>
+      <div class="rs-item">Email HR directly: find HR email on LinkedIn, send <strong>personalized 3-line email</strong> with resume + portfolio link.</div>
+      <div class="rs-item">Target <strong>system integrators</strong> — they hire the most freshers and train on PLC/SCADA. Search "automation system integrator Pune Nashik".</div>
+    </div>
+    <div class="resume-section" style="margin-bottom: 0">
+      <div class="rs-title">
+        <div class="rs-dot" style="background: var(--green)"></div>
+        Interview Preparation (Weeks 11–13)
+      </div>
+      <div class="rs-item">Practice 50 PLC interview questions from <strong>InstrumentationTools.com</strong> — read all free questions there.</div>
+      <div class="rs-item">For AutoCAD: <em>"Draw a DOL starter" / "What is a star-delta transition?" / "What is IEC 60617?"</em> — know your project cold.</div>
+      <div class="rs-item">For VFD: <em>"What is V/f control?" / "How do you set acceleration ramp?" / "What protection does ACS880 have?"</em></div>
+      <div class="rs-item">For SCADA: <em>"Difference between SCADA and DCS?" / "What is OPC?" / "How do you configure an alarm?"</em></div>
+      <div class="rs-item">Do <strong>2 mock interviews</strong> with a friend on phone/video before the real one. Record yourself answering — review your own answers.</div>
+    </div>
+  </div>
+
+</div>
+
+</div><!-- end content -->
+
+<script>
+// ===== DAYS DATA =====
+const START = new Date('2026-06-16');
+
+const PHASES = [
+  { id: 1, name: 'AutoCAD Electrical', days: [1,20], color: '#3B82F6', bg: 'rgba(59,130,246,0.15)', tag: 'AutoCAD' },
+  { id: 2, name: 'PLC Programming', days: [21,50], color: '#10B981', bg: 'rgba(16,185,129,0.15)', tag: 'PLC' },
+  { id: 3, name: 'SCADA / HMI + VFD', days: [51,75], color: '#F59E0B', bg: 'rgba(245,158,11,0.15)', tag: 'SCADA' },
+  { id: 4, name: 'ETAP + Job Sprint', days: [76,90], color: '#8B5CF6', bg: 'rgba(139,92,246,0.15)', tag: 'ETAP' },
+];
+
+function getPhase(d) {
+  return PHASES.find(p => d >= p.days[0] && d <= p.days[1]) || PHASES[0];
+}
+
+// Day content database
+const DAY_DATA = {
+  // PHASE 1: AutoCAD Electrical (Days 1-20)
+  1: {
+    title: 'AutoCAD Electrical Setup + Interface',
+    hours: '6h',
+    schedule: [
+      { time: '9:00–11:00', task: 'Watch: AutoCAD Electrical Interface & Setup', note: 'Search YouTube: "AutoCAD Electrical 2024 Tutorial Hindi Day 1". Learn the ribbon, tool palettes, project manager.' },
+      { time: '11:15–1:15', task: 'Install + Configure AutoCAD Electrical', note: 'Activate Autodesk Education license (education.autodesk.com). Create first project. Set units to metric, IEC symbols.' },
+      { time: '2:00–4:00', task: 'Draw first wire diagram', note: 'Place 3-phase supply symbols, add basic wires. Learn wire numbering.' },
+      { time: '4:00–5:00', task: 'LinkedIn setup', note: 'Update LinkedIn headline: "Electrical Engineering Student | ABB Intern | PLC SCADA AutoCAD | Nashik"' }
+    ],
+    checklist: ['Install AutoCAD Electrical (Autodesk Education)', 'Create first project file', 'Draw 3 symbols on schematic', 'Watch 2 hours of tutorial', 'Update LinkedIn profile'],
+    resources: [
+      { type: 'yt', label: 'YouTube', text: 'AutoCAD Electrical Tutorial Hindi 2024 – search "Engineering Wale AutoCAD Electrical"' },
+      { type: 'free', label: 'FREE', text: 'Autodesk Education License: education.autodesk.com — register with college email' },
+      { type: 'free', label: 'FREE', text: 'Autodesk Official Help: help.autodesk.com/view/ACELEC' },
+    ],
+    notes: 'Do not skip the setup step. Getting AutoCAD Electrical running properly on Day 1 saves hours of frustration later. Use IEC standards (not NEMA) — Maharashtra industry uses IEC. Your ABB internship experience means you already understand the context — now learn the software.'
+  },
+  2: {
+    title: 'Wire Types, Ladders & Symbol Libraries',
+    hours: '6h',
+    schedule: [
+      { time: '9:00–11:00', task: 'Learn: Wires, wire numbers, cross-references', note: 'Tutorial: "AutoCAD Electrical wire types Hindi". Understand single-line vs multi-line. Learn rung numbering.' },
+      { time: '11:15–1:15', task: 'Practice: Place wires, number them, cross-ref', note: 'Draw 5 rungs with different wire types. Add cross-references to child contacts.' },
+      { time: '2:00–4:00', task: 'Component symbols: contactors, relays, switches', note: 'Insert from IEC symbol library. Place KM1 contactor, F1 overload, S1 pushbutton.' },
+      { time: '4:00–5:00', task: 'Naukri.com setup', note: 'Create Naukri profile. Upload current resume placeholder. Set job alert: "AutoCAD Electrical Pune Nashik"' }
+    ],
+    checklist: ['Understand 3 wire types (power, control, signal)', 'Draw 5 ladder rungs', 'Insert 5 IEC component symbols', 'Set Naukri job alert', 'Watch ladder logic wiring video'],
+    resources: [
+      { type: 'yt', label: 'YouTube', text: 'AutoCAD Electrical Wire Numbers & Cross References — search for this exact title' },
+      { type: 'free', label: 'FREE', text: 'IEC 60617 symbol chart — download from Google as PDF reference' },
+    ],
+    notes: 'Wire numbering is what recruiters test. Know that AutoCAD Electrical auto-numbers wires based on the rung number — this saves hours of manual work. Understand cross-references: when a coil (KM1) on sheet 1 has contacts on sheet 2, AE shows the link automatically.'
+  },
+  3: {
+    title: 'Control Circuit Fundamentals',
+    hours: '6h',
+    schedule: [
+      { time: '9:00–11:00', task: 'Theory: Motor control circuits (DOL)', note: 'YouTube: "DOL Starter Control Circuit Explained Hindi". Understand start/stop buttons, latching, interlocking.' },
+      { time: '11:15–1:15', task: 'Draw DOL starter control circuit in AutoCAD', note: 'Draw complete control circuit: L1 fuse, Stop (NC), Start (NO), KM1 coil, KM1 auxiliary contact (latch).' },
+      { time: '2:00–4:00', task: 'Draw power circuit for DOL', note: 'Draw 3-phase power: MCB, main contactor KM1 power contacts, overload relay F2, motor terminals U/V/W.' },
+      { time: '4:00–5:00', task: 'Revision + notes', note: 'Write down every component and its purpose. Test yourself: cover the drawing and explain from memory.' }
+    ],
+    checklist: ['Draw complete DOL control circuit', 'Draw DOL power circuit', 'Understand latching (self-holding) contact', 'Know NC vs NO contacts by sight', 'List 5 DOL components and their function'],
+    resources: [
+      { type: 'yt', label: 'YouTube', text: '"DOL Starter Control Circuit Hindi" — Electrical Dost channel recommended' },
+      { type: 'free', label: 'FREE', text: 'electrical4u.com — "Direct Online Starter" article — great theory reference' },
+    ],
+    notes: 'The DOL starter circuit is asked in literally every panel design interview. You must be able to draw it from memory on paper. Know: stop button is NC, start button is NO, KM1 auxiliary in parallel with start = latching contact. The overload relay trips the circuit via NC contact in series with stop button.'
+  },
+  // Days 4-7: Intermediate AutoCAD
+  4: {
+    title: 'Star-Delta Starter Circuit',
+    hours: '6h',
+    schedule: [
+      { time: '9:00–11:00', task: 'Theory: Star-Delta starting method', note: 'YouTube: "Star Delta Starter Working Hindi". Why star-delta? Reduces starting current to 1/3. When to use: motors >7.5kW.' },
+      { time: '11:15–1:15', task: 'Draw star-delta control circuit', note: 'Timer relay KT, star contactor KM2, delta contactor KM3. Critical: KM2 and KM3 must have electrical interlocking.' },
+      { time: '2:00–4:00', task: 'Draw power circuit (star-delta)', note: 'U1/V1/W1 to main contactor, U2/V2/W2 for star/delta switching. Add motor terminal box labels.' },
+      { time: '4:00–5:00', task: 'Practice interview Q&A', note: '"What happens if star and delta contactors energize simultaneously?" — Know: short circuit of motor windings. That\'s why interlocking is critical.' }
+    ],
+    checklist: ['Draw star-delta control circuit from scratch', 'Include timer relay, 3 contactors', 'Add electrical interlock between KM2 and KM3', 'Draw power circuit with correct terminal labels', 'Explain the transition from star to delta in words'],
+    resources: [
+      { type: 'yt', label: 'YouTube', text: '"Star Delta Starter AutoCAD Electrical" — search this exact phrase' },
+      { type: 'free', label: 'FREE', text: 'electrical4u.com — Star Delta Starter theory article' },
+    ],
+    notes: 'CRITICAL: Interlocking in star-delta means KM2 has a NC contact of KM3 in its coil circuit, AND KM3 has a NC contact of KM2 in its coil circuit. This prevents both from energizing simultaneously. Know this cold — it is always asked.'
+  },
+  5: {
+    title: 'Panel Layout Design',
+    hours: '6h',
+    schedule: [
+      { time: '9:00–11:00', task: 'Learn: AutoCAD Electrical panel layout tool', note: 'Tutorial: "AutoCAD Electrical Panel Layout Hindi". Learn panel footprints, DIN rail, cable duct placement.' },
+      { time: '11:15–1:15', task: 'Create panel layout for DOL starter', note: 'Place MCB, KM1 main contactor, F2 overload, KT timer, terminal blocks on DIN rail. Add cable duct.' },
+      { time: '2:00–4:00', task: 'Link schematic to panel layout', note: 'AutoCAD Electrical can cross-link schematic components to their panel footprints. Try this linking feature.' },
+      { time: '4:00–5:00', task: 'LinkedIn content', note: 'Post a screenshot of your panel layout drawing. Caption: "Learning AutoCAD Electrical panel design. Motor starter panel project in progress. #AutoCAD #ElectricalEngineering #Nashik"' }
+    ],
+    checklist: ['Create panel enclosure outline in AE', 'Place MCB, contactor, overload on DIN rail', 'Add cable duct (25x60mm trunking)', 'Link at least 1 schematic component to panel footprint', 'Post on LinkedIn'],
+    resources: [
+      { type: 'yt', label: 'YouTube', text: '"AutoCAD Electrical Panel Layout Tutorial" — official Autodesk YouTube channel has this' },
+      { type: 'free', label: 'FREE', text: 'Rittal/Legrand DIN rail component catalog PDFs — free download, use for real component sizes' },
+    ],
+    notes: 'Panel layout is 40% of a panel design engineer\'s job. Spacing matters: 25mm between contactors for heat, 63mm cable duct width minimum for power cables. Know standard DIN rail height: 35mm (TS 35). Your ABB experience means you\'ve seen real panels — draw what you remember.'
+  },
+  6: { title: 'Title Blocks, BOQ & BOM Generation', hours: '6h',
+    schedule: [
+      { time: '9:00–11:00', task: 'Learn: Title blocks and drawing templates', note: 'Create a professional title block with: Company name, Project name, Drawing number, Revision, Date, Drawn by.' },
+      { time: '11:15–1:15', task: 'AutoCAD BOM / BOQ generation', note: 'AutoCAD Electrical auto-generates Bill of Materials from placed components. Run the BOM tool on your DOL project.' },
+      { time: '2:00–4:00', task: 'Export drawings to PDF', note: 'Set up page layouts, plot styles. Export complete drawing set (schematic + layout) to PDF. This becomes your portfolio.' },
+      { time: '4:00–5:00', task: 'Apply for 1 job', note: 'Apply on Naukri for "AutoCAD Electrical panel design Nashik/Pune". Even if you feel not ready — good practice.' }
+    ],
+    checklist: ['Create custom title block', 'Run BOM generation, export to Excel', 'Plot drawing set to PDF (A3 size)', 'Apply for 1 job on Naukri', 'Save all project files to Google Drive backup'],
+    resources: [
+      { type: 'yt', label: 'YouTube', text: '"AutoCAD Electrical BOM Report" — search this to find the specific tutorial' },
+      { type: 'free', label: 'FREE', text: 'help.autodesk.com — search "Reports" in AutoCAD Electrical help for BOM documentation' },
+    ],
+    notes: 'BOM generation is a huge time-saver that interviewers love to hear about. It proves you know the professional workflow. Also: always back up your project files to Google Drive daily — losing work to a crash at Day 18 would be devastating.'
+  },
+  7: { title: 'IEC Standards & Week 1 Review', hours: '6h',
+    schedule: [
+      { time: '9:00–11:00', task: 'Study IEC 60617 electrical symbols', note: 'Download IEC symbol chart PDF. Know: contactors (KM), circuit breakers (QB/Q), fuses (FA), relays (KA), motors (M). These letters come from IEC 81346.' },
+      { time: '11:15–1:15', task: 'Revision: Redraw DOL from memory', note: 'Close all references. Draw DOL control + power circuit from memory on paper first, then in AutoCAD. Identifies gaps.' },
+      { time: '2:00–4:00', task: 'Start star-delta full drawing set', note: 'Create complete star-delta project: cover sheet, schematic, panel layout, BOM. Professional format.' },
+      { time: '4:00–5:00', task: 'Week 1 self-assessment', note: 'Rate yourself 1-10 on: AutoCAD interface / DOL drawing / Star-delta drawing / Panel layout. Note gaps for Week 2.' }
+    ],
+    checklist: ['Memorize 10 IEC component designators', 'Draw DOL from memory (no references)', 'Create complete project folder with all drawings', 'Do week 1 self-rating', 'Naukri profile 100% complete'],
+    resources: [
+      { type: 'free', label: 'FREE', text: 'IEC 60617 — google "IEC 60617 symbols PDF" for free symbol reference charts' },
+      { type: 'free', label: 'FREE', text: 'electrical4u.com — IEC vs NEMA symbols explained' },
+    ],
+    notes: 'End of Week 1. You should be able to draw a DOL starter circuit in AutoCAD without looking at a tutorial. If not, spend Day 8 morning reviewing before moving to star-delta. The goal is muscle memory — you will be asked to draw this in an interview.'
+  },
+  8: { title: 'Single Line Diagram (SLD) Basics', hours: '6h',
+    schedule: [
+      { time: '9:00–11:00', task: 'Theory: What is an SLD and why it matters', note: 'YouTube: "Single Line Diagram Electrical Hindi". Understand HT/LT, transformer notation, breaker symbols, bus bars.' },
+      { time: '11:15–1:15', task: 'Draw basic SLD in AutoCAD Electrical', note: 'Start with utility supply → incoming panel → transformer → LT panel. Use single-line symbols (one line = 3-phase).' },
+      { time: '2:00–4:00', task: 'Study the SLD you saw at ABB', note: 'Write down from memory everything you saw at ABB. Transformer ratings, voltage levels, panel names. Draw a rough sketch.' },
+      { time: '4:00–5:00', task: 'Start Ignition University enrollment', note: 'Go to inductiveuniversity.com. Create free account. This is Phase 3 certification — start early, do 1 lesson/day.' }
+    ],
+    checklist: ['Understand HT/LT SLD representation', 'Draw simple 3-section SLD in AutoCAD', 'Document ABB internship SLD from memory', 'Enroll in Ignition University', 'Understand transformer vector groups (Dyn11)'],
+    resources: [
+      { type: 'yt', label: 'YouTube', text: '"Single Line Diagram Electrical Engineering Hindi" — Electrical Wale recommended' },
+      { type: 'free', label: 'FREE', text: 'electrical4u.com — "Single Line Diagram" article with examples' },
+    ],
+    notes: 'Your ABB internship is a goldmine here. You saw real 11kV/433V substations. Even a rough memory of what you saw, translated into an AutoCAD SLD, is a powerful portfolio piece because you can say: "I drew this based on what I observed at ABB." That line alone impresses interviewers.'
+  },
+  9: { title: 'Factory SLD Project Start', hours: '6h',
+    schedule: [
+      { time: '9:00–11:00', task: 'HT side of SLD: 11kV incoming supply', note: 'Draw: utility metering CT/PT, isolator, VCB (Vacuum Circuit Breaker), surge arresters, HT metering panel.' },
+      { time: '11:15–1:15', task: 'Draw transformer in SLD', note: 'Transformer: 11kV/433V, ONAN cooling, Dyn11 vector group. Add transformer nameplate data in the drawing.' },
+      { time: '2:00–4:00', task: 'LT side: APFC, main LT panel, bus bars', note: 'Draw APFC panel (power factor correction capacitors), ACB (Air Circuit Breaker) incomer, bus bars, MCCB feeders.' },
+      { time: '4:00–5:00', task: 'NPTEL enrollment', note: 'Register at swayam.gov.in for "Industrial Automation and Control" or "Electrical Systems Design". Runs Aug–Sep, register now.' }
+    ],
+    checklist: ['Draw HT incoming with VCB and metering', 'Draw transformer symbol with ratings', 'Draw LT incomer with ACB and bus bar', 'Register on SWAYAM/NPTEL', 'Add 1 lesson on Ignition University'],
+    resources: [
+      { type: 'yt', label: 'YouTube', text: '"Substation SLD 11kV Hindi" — search this for real substation drawing tutorials' },
+      { type: 'free', label: 'FREE', text: 'ABB/Siemens substation catalogs — google "ABB switchgear catalog PDF" for free datasheets' },
+    ],
+    notes: 'HT symbols to know: VCB (Vacuum Circuit Breaker) — rectangular box with X, Isolator — three parallel lines with gap, Current Transformer (CT) — rectangular box around a line, Potential Transformer (PT) — small transformer symbol on single line. Learn these 4 by heart.'
+  },
+  10: { title: 'Factory SLD: Feeders + Complete Drawing', hours: '6h',
+    schedule: [
+      { time: '9:00–11:00', task: 'Draw MCC feeders from main LT panel', note: 'Add 4-6 MCCB feeders going to: MCC-1 (motors), Lighting DB, UPS panel, APFC, Emergency panel. Add ratings.' },
+      { time: '11:15–1:15', task: 'Add cable data and ratings to SLD', note: 'Add cable sizes (mm²) on each feeder line. Add kVA/kW ratings at each load. This makes the SLD truly professional.' },
+      { time: '2:00–4:00', task: 'Finalize SLD: add title block, notes', note: 'Complete title block, add legend, add notes on protection relay settings, transformer tap position.' },
+      { time: '4:00–5:00', task: 'Export SLD to PDF + upload to Google Drive', note: 'This is your Project 2 complete! Export to A1 PDF. Upload to Google Drive portfolio folder. Add screenshot to LinkedIn.' }
+    ],
+    checklist: ['Draw 5+ feeder breakers from LT panel', 'Add cable sizes on all feeders', 'Add load ratings (kVA/kW) at each load point', 'Export complete SLD as A1 PDF', 'Post project completion on LinkedIn'],
+    resources: [
+      { type: 'free', label: 'FREE', text: 'IS 732 (Indian Standard for Electrical Installations) — google for free PDF. Know IS standards.' },
+      { type: 'yt', label: 'YouTube', text: '"Complete Substation SLD Drawing Hindi" for final SLD reference' },
+    ],
+    notes: 'Projects 1 and 2 are now complete. You have 2 professional AutoCAD Electrical drawings. Take good screenshots of these — you will email them to recruiters. Also: know the cable sizing rule of thumb: current capacity ≈ cable cross-section × 3 (for copper in conduit). 6mm² = ~18A, 10mm² = ~30A, 16mm² = ~46A.'
+  },
+  // Days 11-20: Advanced AutoCAD + wrap-up
+  11: { title: 'Control Panel Wiring Diagrams', hours: '6h',
+    schedule: [
+      { time: '9:00–11:00', task: 'Learn: From schematic to wiring diagram', note: 'A wiring diagram shows actual wire connections between terminal numbers, not circuit logic. Learn the difference.' },
+      { time: '11:15–1:15', task: 'Draw wiring diagram for DOL starter', note: 'Using your DOL schematic as reference, draw the wiring diagram showing: contactor terminals A1/A2, T1/T2/T3, terminal strip X1.' },
+      { time: '2:00–4:00', task: 'Add terminal strips to your panel project', note: 'All external connections pass through terminal strips. Add X1:1, X1:2, X1:3 etc. for control wiring to site.' },
+      { time: '4:00–5:00', task: 'Study: Common interview questions Day 11', note: 'Q: What is the difference between a schematic and a wiring diagram? Q: What is a terminal strip? Practice answering out loud.' }
+    ],
+    checklist: ['Understand schematic vs wiring diagram difference', 'Draw wiring diagram for DOL using terminal numbers', 'Add terminal strip (X1) to panel project', 'Answer 3 interview questions aloud', 'Ignition University: 1 more lesson'],
+    resources: [
+      { type: 'yt', label: 'YouTube', text: '"Wiring Diagram vs Schematic Diagram Explained Hindi"' },
+      { type: 'free', label: 'FREE', text: 'instrumentationtools.com — "Wiring Diagrams" section — free articles' },
+    ],
+    notes: 'Terminal strips (X1, X2 etc.) are the interface between the panel wiring and external field wiring. Every wire leaving the panel goes through a terminal. Number them: X1:1 (terminal block X1, terminal number 1). This is standard practice — interviewers from panel companies will test this.'
+  },
+  12: { title: 'APFC Panel + Power Factor Concepts', hours: '6h',
+    schedule: [
+      { time: '9:00–11:00', task: 'Theory: Power factor, kVAR, APFC', note: 'YouTube: "Power Factor Correction Hindi". Why: penalty charges from MSEDCL if PF < 0.85. APFC automatically switches capacitor banks.' },
+      { time: '11:15–1:15', task: 'Draw APFC panel schematic in AutoCAD', note: 'Draw: incomer from LT panel, APFC relay (12-step), contactors for each capacitor bank (25 kVAR each), capacitors.' },
+      { time: '2:00–4:00', task: 'Add APFC panel layout drawing', note: 'Panel layout: APFC relay, 6 capacitor banks, 6 contactors, input MCB, meters (PF meter, kVAR meter).' },
+      { time: '4:00–5:00', task: 'MSEDCL tariff research', note: 'Google "MSEDCL industrial tariff 2025-26". Know the penalty for low power factor. This shows business awareness in interviews.' }
+    ],
+    checklist: ['Explain power factor in 2 sentences', 'Draw APFC schematic with relay + capacitor banks', 'Know MSEDCL PF penalty rule', 'Draw APFC panel layout', 'Week 2 progress check'],
+    resources: [
+      { type: 'yt', label: 'YouTube', text: '"APFC Panel Working Hindi" — Electrical Engineering channel' },
+      { type: 'free', label: 'FREE', text: 'msedcl.com — Tariff schedule PDF — know your utility tariff' },
+    ],
+    notes: 'Power factor is core electrical engineering. Know: PF = kW/kVA, unity PF = 1.0 (ideal), industrial typically 0.75–0.85 without APFC. MSEDCL charges industrial consumers if average PF < 0.9. Adding capacitors brings PF up (leading). APFC relay monitors PF and switches banks automatically to maintain target PF (usually 0.98).'
+  },
+  13: { title: 'MCC (Motor Control Centre) Drawings', hours: '6h',
+    schedule: [
+      { time: '9:00–11:00', task: 'Theory: What is an MCC and how it is designed', note: 'MCC = centralized panel controlling multiple motors. Each motor has a "draw-out" module: MCCB + contactor + overload. Learn MCC bus bar arrangement.' },
+      { time: '11:15–1:15', task: 'Draw MCC schematic for 3 motors', note: 'Draw horizontal bus bar, 3 vertical feeders with MCCB+contactor+overload each. Add cable glands, local/remote selector.' },
+      { time: '2:00–4:00', task: 'Draw MCC front elevation', note: 'Draw the front view of MCC panel: 3 draw-out modules, bus bar section, cable entry, nameplate.' },
+      { time: '4:00–5:00', task: 'Research target companies', note: 'List 10 panel manufacturing companies in Nashik/Pune. Find their website, HR email, LinkedIn page. Build your target company list.' }
+    ],
+    checklist: ['Understand MCC structure (bus bar + modules)', 'Draw MCC schematic for 3 motors', 'Draw MCC front elevation view', 'List 10 target companies in Maharashtra', 'Ignition University: 2 lessons today'],
+    resources: [
+      { type: 'yt', label: 'YouTube', text: '"MCC Panel Drawing AutoCAD Hindi" or "Motor Control Centre Design"' },
+      { type: 'free', label: 'FREE', text: 'Siemens MCC catalog — google "Siemens SIVACON MCC catalog PDF" — free download' },
+    ],
+    notes: 'MCC is the bread and butter of panel engineers. Know: draw-out vs fixed type MCCs, horizontal vs vertical bus bars, IP ratings (IP42 for indoor, IP54 for outdoor), bus bar sizing (current density 1-1.5 A/mm² for copper). Panel companies in Nashik include Prakash Industries, Schneider Electric dealers, local panel shops — all hire freshers.'
+  },
+  14: { title: 'Cable Schedule & Tray Layout', hours: '6h',
+    schedule: [
+      { time: '9:00–11:00', task: 'Learn: Cable schedules in AutoCAD Electrical', note: 'A cable schedule lists every cable: from/to, cable type, cross-section, length, route. AutoCAD Electrical can auto-generate this.' },
+      { time: '11:15–1:15', task: 'Create cable schedule for your MCC project', note: 'List: Panel → Motor 1, Panel → Motor 2, Panel → Motor 3. Add cable type (XLPE armoured), size, reference to drawing.' },
+      { time: '2:00–4:00', task: 'Cable tray layout drawing', note: 'Draw cable tray route from MCC to motor locations. Add tray sizes, support spacing (1.5m), depth-of-fill calculations.' },
+      { time: '4:00–5:00', task: 'Apply for 2 jobs', note: 'Naukri + LinkedIn. Apply for "Panel Design Engineer" and "Electrical Design Fresher" roles. Use your drawings as portfolio.' }
+    ],
+    checklist: ['Create 5-row cable schedule in AutoCAD', 'Know XLPE vs PVC cable difference', 'Draw simple cable tray route layout', 'Apply for 2 jobs', 'Calculate cable tray depth-of-fill for 3 cables'],
+    resources: [
+      { type: 'free', label: 'FREE', text: 'IS 1554 (XLPE Cables standard) — google for reference guide' },
+      { type: 'yt', label: 'YouTube', text: '"Cable Tray Design Hindi" or "Cable Schedule Electrical"' },
+    ],
+    notes: 'Cable sizing rule of thumb for interviews: Use IS 3043 and IS 732. For a 15kW motor at 415V, 3-phase: Full load current ≈ P/(√3 × V × PF) ≈ 15000/(1.732 × 415 × 0.85) ≈ 24.5A. Choose 6mm² cable (30A capacity). Add derating for temperature, grouping. Know this calculation — it comes up in every interview.'
+  },
+  15: { title: 'Protection Relays & Interlocking', hours: '6h',
+    schedule: [
+      { time: '9:00–11:00', task: 'Theory: Protection relays (thermal, overcurrent, earth fault)', note: 'YouTube: "Protection Relay Types Hindi". Know: thermal overload (bimetallic), electronic overload relay (LT panel), IDMT relay (HT panel).' },
+      { time: '11:15–1:15', task: 'Add protection relay circuits to your drawings', note: 'Add earth fault relay (64G), overcurrent relay (51), undercurrent relay (37) to MCC/panel drawings. Show trip circuit.' },
+      { time: '2:00–4:00', task: 'Interlock logic diagrams', note: 'Draw electrical interlock circuits: permissive start (pump only starts if valve open), sequential start, mutual exclusion.' },
+      { time: '4:00–5:00', task: 'Interview prep: Relay questions', note: 'Q: What is the difference between thermal overload and electronic overload relay? Q: What is an IDMT relay? Practice answers.' }
+    ],
+    checklist: ['Know 5 types of protection relays', 'Draw earth fault relay trip circuit', 'Draw one interlock circuit', 'Answer relay interview Q&A', 'Ignition University: 3 lessons cumulative'],
+    resources: [
+      { type: 'yt', label: 'YouTube', text: '"Protection Relay Working Hindi" — Electrical4u YouTube channel' },
+      { type: 'free', label: 'FREE', text: 'instrumentationtools.com — "Relay" section has excellent free articles' },
+    ],
+    notes: 'Relay basics for interviews: Thermal overload relay = bimetallic strip heats and trips. Electronic relay = more precise, has classes (Class 10, 20, 30 = trip time in seconds at 7.2× FLA). IDMT = Inverse Definite Minimum Time — the higher the fault current, the faster it trips. Know these 3 types cold.'
+  },
+  16: { title: 'Advanced AutoCAD: Macros & Templates', hours: '6h',
+    schedule: [
+      { time: '9:00–11:00', task: 'Learn: AutoCAD Electrical project templates', note: 'Create a master project template with your title block, layer standards, symbol defaults. Reuse this for all future projects.' },
+      { time: '11:15–1:15', task: 'Practice: Build a drawing faster using template', note: 'Start a new project using your template. Measure how much faster you draw the DOL circuit now vs Day 3.' },
+      { time: '2:00–4:00', task: 'Export practice: Different formats', note: 'Export drawings to DXF (for others to open), PDF, DWG. Learn publish/batch plot — plot 10 sheets at once.' },
+      { time: '4:00–5:00', task: 'LinkedIn Learning: AutoCAD Essential Training', note: 'Start LinkedIn Learning free trial today. Complete "AutoCAD Electrical Essential Training" first module. Certificate shows on profile.' }
+    ],
+    checklist: ['Create reusable project template', 'Batch plot 5 drawings in one operation', 'Export to DXF, DWG, PDF formats', 'Start LinkedIn Learning trial', 'Time yourself: draw DOL in < 45 minutes'],
+    resources: [
+      { type: 'free', label: 'FREE', text: 'linkedin.com/learning — 1 month free trial. Start today for AutoCAD certificate.' },
+      { type: 'yt', label: 'YouTube', text: '"AutoCAD Electrical Template Setup" — search for project setup tutorials' },
+    ],
+    notes: 'Speed matters in a job. Employers test how quickly you can produce drawings. If you can draw a DOL starter schematic in 30 minutes, that\'s impressive. Practice until you can do it in 20. The template you create today will save you hours on future projects — it\'s like a cheat code.'
+  },
+  17: { title: 'Review + Interview Prep for AutoCAD', hours: '6h',
+    schedule: [
+      { time: '9:00–11:00', task: 'Compile all AutoCAD Electrical drawings', note: 'Organize all drawings from Days 1–16 into a professional folder structure: Project 1 (Motor Starter), Project 2 (Factory SLD).' },
+      { time: '11:15–1:15', task: 'Practice explaining your drawings', note: 'For each drawing, practice a 2-minute verbal explanation as if in an interview. Record yourself on phone. Listen back.' },
+      { time: '2:00–4:00', task: 'AutoCAD interview questions practice', note: '25 top questions: What is AutoCAD Electrical? How is it different from regular AutoCAD? How do you create a BOM? Explain wire numbering. etc.' },
+      { time: '4:00–5:00', task: 'Research PLC (prepare for Phase 2)', note: 'Watch: "What is a PLC? Introduction Hindi" — get ready for the big shift starting Day 21.' }
+    ],
+    checklist: ['All drawings organized in Google Drive', 'Practice explaining 2 drawings verbally', 'Answer 15 AutoCAD interview questions', 'LinkedIn Learning: 2nd module started', 'Watch PLC intro video (30 min)'],
+    resources: [
+      { type: 'free', label: 'FREE', text: 'instrumentationtools.com — "AutoCAD Electrical Interview Questions" — search this page' },
+      { type: 'yt', label: 'YouTube', text: '"PLC Tutorial for Beginners Hindi" — start watching today to build context' },
+    ],
+    notes: 'Top 5 AutoCAD Electrical interview answers to prepare: 1) "AE auto-numbers wires and generates BOM from placed components — saving 60% time vs AutoCAD." 2) "IEC symbols vs NEMA: I use IEC as it\'s the international/European standard used in Maharashtra industries." 3) "I built a DOL + star-delta starter project and a factory SLD during my self-learning phase."'
+  },
+  18: { title: 'Finalize Portfolio + GitHub Setup', hours: '6h',
+    schedule: [
+      { time: '9:00–11:00', task: 'Export final PDF portfolio Part 1', note: 'Compile P1 + P2 into portfolio. 4–6 pages: title, DOL drawing (2 views), SLD, MCC drawing. Name file: Vinayak_AutoCAD_Portfolio_2026.pdf' },
+      { time: '11:15–1:15', task: 'Google Drive portfolio setup', note: 'Create public Google Drive folder: "Vinayak Electrical Portfolio". Upload all PDFs. Get shareable link. This link goes in email signature.' },
+      { time: '2:00–4:00', task: 'LinkedIn profile update', note: 'Add AutoCAD Electrical to skills. Add LinkedIn Learning certificate. Post portfolio link in Featured section. Update headline.' },
+      { time: '4:00–5:00', task: 'Email template for job applications', note: 'Write a 4-line email template: "Dear HR, I am Vinayak, BE Electrical graduate with ABB internship and AutoCAD Electrical skills (DOL/SLD/MCC drawings). Attached portfolio. Looking for panel/automation roles near Nashik/Pune."' }
+    ],
+    checklist: ['Portfolio PDF exported (4+ pages)', 'Google Drive public portfolio folder created', 'LinkedIn certificate added', 'Email template written and saved', 'Portfolio link added to email signature'],
+    resources: [
+      { type: 'free', label: 'FREE', text: 'drive.google.com — Create portfolio folder, set to "Anyone with link can view"' },
+      { type: 'free', label: 'FREE', text: 'canva.com — Free portfolio cover page template for your PDF' },
+    ],
+    notes: 'Your portfolio link is worth more than anything else on your resume. Most freshers have NO portfolio. You will have one. Put the link everywhere: email signature, LinkedIn summary, LinkedIn featured, Naukri profile. Every recruiter who clicks it sees actual drawings — that\'s the interview shortlist right there.'
+  },
+  19: { title: 'AutoCAD Electrical Deep Dive: IEC 61439', hours: '6h',
+    schedule: [
+      { time: '9:00–11:00', task: 'Learn IEC 61439: LV Switchgear Standard', note: 'IEC 61439 replaces the old IEC 60439. Covers Low Voltage Switchgear and Controlgear Assemblies (MCC, DB, Panel boards). Know Part 1 and Part 2.' },
+      { time: '11:15–1:15', task: 'Apply IEC 61439 annotations to drawings', note: 'Add standard-required information to your panel drawings: rated voltage, rated current, fault withstand current (Icw), form of internal separation.' },
+      { time: '2:00–4:00', task: 'Draw Form 3b panel layout', note: 'Form 3b: busbars separated from functional units, terminals not separated. Most common panel form. Draw a panel layout showing Form 3b arrangement.' },
+      { time: '4:00–5:00', task: 'Siemens Sitrain registration', note: 'Go to sitrain.siemens.com. Register free account. Start "TIA Portal" online module. Siemens certificate will come here.' }
+    ],
+    checklist: ['Know IEC 61439 Parts 1 and 2', 'Know 4 forms of internal separation (1, 2b, 3a, 3b, 4)', 'Annotate panel drawing with IEC 61439 data', 'Register on Siemens Sitrain', 'Ignition University: 5 lessons cumulative'],
+    resources: [
+      { type: 'free', label: 'FREE', text: 'Siemens TechTopics — google "Siemens TechTopics IEC 61439" for free white papers' },
+      { type: 'yt', label: 'YouTube', text: '"IEC 61439 LV Switchgear Standard Explained" — English tutorial' },
+    ],
+    notes: 'IEC 61439 is the "gold standard" question in panel design interviews. Know: Form 1 = no separation, Form 2 = busbars separated from functional units, Form 3 = busbars + terminals separated from functional units, Form 4 = everything fully separated. Most Indian industrial panels use Form 3b or 4. Mentioning this standard in an interview immediately signals you know real engineering.'
+  },
+  20: { title: 'Phase 1 Complete — Review + PLC Preview', hours: '6h',
+    schedule: [
+      { time: '9:00–11:00', task: 'Complete AutoCAD review + final drawings polish', note: 'Review all drawings. Fix any gaps. Make sure DOL, SLD, MCC drawings are portfolio-ready quality.' },
+      { time: '11:15–1:15', task: 'LinkedIn Learning: Complete AutoCAD certificate', note: 'Finish the AutoCAD Electrical LinkedIn Learning course. Download certificate. Add to LinkedIn.' },
+      { time: '2:00–4:00', task: 'PLC introduction: What are PLCs, history, types', note: 'Watch 2-hour "PLC Introduction Hindi" video. Understand: PLC vs relay panel, CPU, I/O modules, power supply, programming terminals.' },
+      { time: '4:00–5:00', task: 'Download TIA Portal trial', note: 'Download Siemens TIA Portal V17 trial from support.industry.siemens.com. 21-day trial, but can renew. ~5GB download — start tonight.' }
+    ],
+    checklist: ['AutoCAD Electrical LinkedIn cert earned', 'Final portfolio PDF version 1 complete', 'TIA Portal download started', 'Watched PLC intro video (2hrs)', 'Applied for 3+ jobs this week'],
+    resources: [
+      { type: 'free', label: 'FREE', text: 'support.industry.siemens.com — Download TIA Portal V17 STEP 7 Trial' },
+      { type: 'yt', label: 'YouTube', text: '"Introduction to PLC Programming Hindi" — watch tonight to prepare for Phase 2' },
+    ],
+    notes: 'PHASE 1 COMPLETE! You now have 2 portfolio-quality AutoCAD Electrical projects, an AutoCAD LinkedIn certificate, and knowledge of IEC symbols, panel layouts, SLDs, MCCs, protection relays, and IEC 61439. This is what most 1-year experienced engineers know. Tomorrow: PLC. The skill that opens the most doors.'
+  },
+  // Phase 2 Preview Days (21-50): PLC
+  21: { title: 'PLC Basics: CPU, I/O, Scan Cycle', hours: '6h',
+    schedule: [
+      { time: '9:00–11:00', task: 'Theory: PLC architecture and scan cycle', note: 'Watch: "PLC Working Hindi Tutorial Day 1". Know: CPU processes ladder logic, updates output image, reads input image. Scan time: 1–50ms.' },
+      { time: '11:15–1:15', task: 'Install and explore TIA Portal V17', note: 'Create new project. Add S7-1200 CPU 1214C DC/DC/DC. Explore: device view, network view, program editor, tags.' },
+      { time: '2:00–4:00', task: 'First ladder logic: Light switch', note: 'I0.0 = switch input, Q0.0 = light output. Make a simple normally-open contact driving a coil. Download to simulator (PLCSIM).' },
+      { time: '4:00–5:00', task: 'Research: What PLCs are used in Nashik factories?', note: 'Google "automation companies Nashik industrial belt". ABB, Mahindra, Bosch, Minda — what PLCs do they use? LinkedIn research.' }
+    ],
+    checklist: ['Understand PLC scan cycle (Input scan → Solve → Output scan)', 'Create S7-1200 project in TIA Portal', 'Write first ladder rung (I0.0 → Q0.0)', 'Simulate with PLCSIM', 'Know 3 PLC brands used in Maharashtra'],
+    resources: [
+      { type: 'free', label: 'FREE', text: 'realpars.com — "What is a PLC?" course — best English PLC beginner resource' },
+      { type: 'yt', label: 'YouTube', text: '"PLC TIA Portal Tutorial Hindi Day 1" — search for Hindi Siemens tutorials' },
+      { type: 'free', label: 'FREE', text: 'PLCSIM — included in TIA Portal trial — no hardware needed!' },
+    ],
+    notes: 'PLC scan cycle is THE most asked PLC interview question. Know it cold: 1) Read all inputs to input image table, 2) Execute the program logic using image table, 3) Write output image to output terminals, 4) Housekeeping (communications, diagnostics). This repeats every 1–50ms. The key insight: outputs don\'t change until step 3, even if inputs change during step 2.'
+  },
+  22: { title: 'Ladder Logic: Contacts & Coils', hours: '6h',
+    schedule: [
+      { time: '9:00–11:00', task: 'Learn all ladder logic elements', note: 'Tutorial: Normally Open (NO) contact, Normally Closed (NC) contact, Output coil, Set/Reset coils, Positive/Negative edge detection.' },
+      { time: '11:15–1:15', task: 'Program: Motor start/stop with seal-in', note: 'I0.0=Start(NO), I0.1=Stop(NC), Q0.0=Motor. Add Q0.0 contact in parallel with I0.0 for latching. Classic motor circuit.' },
+      { time: '2:00–4:00', task: 'Program: Multiple outputs from one input', note: 'One start button activates: Motor output, Running light, Start timer. Practice multiple coils driven by same condition.' },
+      { time: '4:00–5:00', task: 'PLC interview Q practice', note: 'Q: What is the difference between a Set coil and an Output coil? Q: What is latching in PLC? Q: What is the scan cycle?' }
+    ],
+    checklist: ['Know 6 basic ladder elements (NO, NC, coil, S, R, P contact)', 'Program motor start/stop with latching', 'Understand Set vs Output coil difference', 'Test all programs in PLCSIM', 'Answer 5 PLC interview questions verbally'],
+    resources: [
+      { type: 'free', label: 'FREE', text: 'realpars.com — "Ladder Logic Basics" — excellent free course' },
+      { type: 'yt', label: 'YouTube', text: '"Ladder Logic Tutorial Hindi Siemens TIA Portal" — full beginner series' },
+    ],
+    notes: 'The difference between Set/Reset and Output coil: Output coil (Q0.0) = follows the condition every scan. If condition is false, coil is OFF. Set coil (S Q0.0) = latches ON when condition is true, stays ON even if condition becomes false. Reset coil (R Q0.0) = turns OFF. Set/Reset is used for motors that must stay running until stop command.'
+  },
+  23: { title: 'Timers: TON, TOF, TP', hours: '6h',
+    schedule: [
+      { time: '9:00–11:00', task: 'Learn PLC timer types (TON, TOF, TP)', note: 'TON = Timer On Delay (output turns on after delay), TOF = Timer Off Delay (output turns off after delay), TP = Pulse Timer (output for fixed time).' },
+      { time: '11:15–1:15', task: 'Program: Star-Delta timer in TIA Portal', note: 'I0.0=Start. Q0.0=Main contactor. Q0.1=Star contactor (immediate). TON 5 seconds. On timeout: Q0.2=Delta contactor, reset Q0.1.' },
+      { time: '2:00–4:00', task: 'Program: Alarm with timer delay', note: 'If motor runs for more than 10 seconds without reaching speed (simulated), trigger alarm output. Use TON for this.' },
+      { time: '4:00–5:00', task: 'Siemens Sitrain: TIA Portal module 1', note: 'Go to sitrain.siemens.com. Complete first TIA Portal online module. This counts toward your Siemens certificate.' }
+    ],
+    checklist: ['Program TON timer (motor starts after 5s delay)', 'Program star-delta sequence using TON', 'Understand TON vs TOF difference', 'Siemens Sitrain: module 1 done', 'Know timer data block structure (PT, ET, IN, Q)'],
+    resources: [
+      { type: 'free', label: 'FREE', text: 'realpars.com — "PLC Timers" module — best explanation of TON/TOF/TP' },
+      { type: 'free', label: 'FREE', text: 'sitrain.siemens.com — TIA Portal free online training modules' },
+    ],
+    notes: 'Timer parameters in TIA Portal S7-1200: IN = input (triggers timer), PT = preset time (set time value), Q = output (contact that closes after timing), ET = elapsed time (current count). Use IEC timers (TON_TIME data type), not S5 timers. Know: LREAL in S7-1200 can be used for timer preset, typical format: T#5s (5 seconds).'
+  },
+  // Continuing placeholder days with key info
+  24: { title: 'Counters: CTU, CTD, CTUD', hours: '6h',
+    schedule: [
+      { time: '9:00–11:00', task: 'Learn PLC counter types', note: 'CTU = Count Up, CTD = Count Down, CTUD = Count Up/Down. Used for: batch counting, production totals, product sorting.' },
+      { time: '11:15–1:15', task: 'Program: Bottle counter for filling machine', note: 'Each time a bottle passes sensor I0.0, increment CTU counter. When CV=PV (target batch), stop conveyor, trigger refill alarm.' },
+      { time: '2:00–4:00', task: 'Program: Shift production counter', note: 'Reset counter every 8 hours (use TON + RD bit). Count products, display on HMI (future). Log values.' },
+      { time: '4:00–5:00', task: 'Apply for 3 jobs', note: 'Search Naukri: "PLC programming fresher Pune". Apply even though Phase 2 is only day 4 — keeps you motivated and aware of market.' }
+    ],
+    checklist: ['Program CTU counter for bottle counting', 'Program reset logic for shift counter', 'Know CV, PV, CU, R, Q parameters of CTU', 'Apply for 3 jobs on Naukri', 'Ignition University: 8 lessons cumulative'],
+    resources: [
+      { type: 'yt', label: 'YouTube', text: '"PLC Counter TIA Portal S7-1200 Hindi" — search this' },
+      { type: 'free', label: 'FREE', text: 'realpars.com — PLC Counters lesson (free access)' },
+    ],
+    notes: 'Counter parameters: CU = count up pulse (one pulse per product), R = reset, PV = preset value (batch target), Q = output (activates when CV≥PV), CV = current value (accumulated count). Counters are used in: production counting, batching systems, product sorting, quality control (reject nth item for inspection).'
+  },
+  25: { title: 'Data Types & Tag/DB Organization', hours: '6h',
+    schedule: [
+      { time: '9:00–11:00', task: 'Learn TIA Portal data types', note: 'Bool (1 bit), Byte (8 bits), Int (16-bit integer), Real (32-bit float), Time, String. Know when to use each. Motor speed = Real, Motor running = Bool.' },
+      { time: '11:15–1:15', task: 'Create well-organized PLC tag table', note: 'Create tags for a pump station: Motor_Run (Bool), Motor_Speed_SP (Real), Level_High (Bool), Flow_Rate (Real), Fault_Code (Int).' },
+      { time: '2:00–4:00', task: 'Create Data Block (DB) for batch recipe', note: 'Create DB with structure: Fill_Time (Time), Batch_Target (Int), Product_Name (String), Fill_Speed (Real).' },
+      { time: '4:00–5:00', task: 'Study: I/O addressing in S7-1200', note: 'Digital I/O: %I0.0 to %I7.7 (inputs), %Q0.0 to %Q7.7 (outputs). Analog: %IW64 (16-bit word). Know this for interviews.' }
+    ],
+    checklist: ['Know 6 PLC data types (Bool, Byte, Int, Word, Real, Time)', 'Create organized tag table for pump station', 'Create Data Block (DB1) for recipe', 'Understand %I, %Q, %M, %DB addressing', 'Label all tags with clear names (not Q0.0 but Motor_Run)'],
+    resources: [
+      { type: 'free', label: 'FREE', text: 'support.industry.siemens.com — S7-1200 System Manual PDF — free download, keep as reference' },
+      { type: 'yt', label: 'YouTube', text: '"TIA Portal Data Blocks Hindi" — search for DB tutorials' },
+    ],
+    notes: 'Tag naming is a professionalism test. Never use %Q0.0 in code — always create a tag "Motor1_Run" that maps to %Q0.0. Interviewers ask: "How do you organize your PLC program?" Answer: "I use structured DB blocks for machine data, organized tag tables with descriptive names, and FC blocks for modular functions." This separates professionals from beginners.'
+  },
+  30: { title: 'Conveyor Project Start — Project 3', hours: '6h',
+    schedule: [
+      { time: '9:00–11:00', task: 'Design conveyor system I/O list', note: 'I0.0=Start, I0.1=E-Stop, I0.2=Belt1_Jam, I0.3=Belt2_Jam, I0.4=Belt3_Jam. Q0.0=Belt3_Motor, Q0.1=Belt2_Motor, Q0.2=Belt1_Motor, Q0.3=Alarm.' },
+      { time: '11:15–1:15', task: 'Write conveyor start sequence logic', note: 'Start press: Belt3 starts → 3s delay → Belt2 starts → 3s delay → Belt1 starts. Each step checks previous belt running.' },
+      { time: '2:00–4:00', task: 'Write E-Stop and jam detection', note: 'E-Stop: immediately stop all belts, latch alarm. Jam detection: if Belt_Running and no product passing sensor for 30s, stop that belt and upstream belts.' },
+      { time: '4:00–5:00', task: 'Factory I/O connection test', note: 'Connect TIA Portal to Factory I/O 3D simulation. Test start sequence in 3D. Record video of simulation running.' }
+    ],
+    checklist: ['Complete I/O list for 3-belt conveyor', 'Program start sequence with interlock', 'Program E-Stop with latched alarm', 'Test in Factory I/O simulation', 'Record 30-second demo video'],
+    resources: [
+      { type: 'free', label: 'FREE', text: 'factoryio.com — download free trial, connect to TIA Portal (Siemens driver included)' },
+      { type: 'yt', label: 'YouTube', text: '"Factory IO TIA Portal Connection Tutorial" — watch before starting' },
+    ],
+    notes: 'Recording a demo video of your conveyor running in Factory I/O is GOLD for your portfolio. Post it on LinkedIn: "3-belt conveyor automation with interlocking and E-Stop — programmed in Siemens TIA Portal + Factory I/O simulation". Engineers who post their work get 5× more recruiter messages than those who don\'t.'
+  },
+  40: { title: 'Bottle Filling HMI Project — Project 4', hours: '6h',
+    schedule: [
+      { time: '9:00–11:00', task: 'Design HMI screen for filling machine', note: 'WinCC Basic screen: Conveyor belt graphic, bottle position indicator, valve status, batch counter display, speed setpoint input.' },
+      { time: '11:15–1:15', task: 'Create WinCC screen with process mimic', note: 'Add animated conveyor, tank level bar, batch count text display, start/stop buttons on HMI screen.' },
+      { time: '2:00–4:00', task: 'Link HMI tags to PLC DB tags', note: 'Connect HMI batch counter to DB1.Batch_Count. Connect HMI start button to PLC DB1.HMI_Start bit. Test communication.' },
+      { time: '4:00–5:00', task: 'Add alarms to HMI', note: 'Configure alarm: "Batch Complete" at batch=target. "Valve Fault" if valve open >30s. "Low Fluid Level" if tank level low.' }
+    ],
+    checklist: ['Design HMI screen layout (sketch first)', 'Create process mimic screen in WinCC', 'Link 5 HMI tags to PLC tags', 'Configure 3 alarms', 'Test full HMI + PLC system'],
+    resources: [
+      { type: 'yt', label: 'YouTube', text: '"WinCC Basic HMI TIA Portal Tutorial Hindi" — search for step-by-step guide' },
+      { type: 'free', label: 'FREE', text: 'Siemens Sitrain: WinCC module — complete for your certificate' },
+    ],
+    notes: 'HMI design principle: operators see the HMI all day. Make it clear, not fancy. Use traffic light colors: GREEN = running/good, YELLOW = warning/standby, RED = fault/stopped. Alarm text must be clear: "Valve 1 Stuck Open — Call Maintenance" not "Fault Code 47". This usability thinking impresses interviewers.'
+  },
+  50: { title: 'PLC Phase Complete — Projects 3 & 4 Finalized', hours: '6h',
+    schedule: [
+      { time: '9:00–11:00', task: 'Finalize and document all PLC programs', note: 'Add comments to every network in TIA Portal. Good PLC code has comments like "// Start sequence: Belt 3 first, then Belt 2 after 3s delay".' },
+      { time: '11:15–1:15', task: 'Export PLC programs as PDF', note: 'TIA Portal: Print → PDF. Export conveyor program and filling machine program. These go in your portfolio PDF.' },
+      { time: '2:00–4:00', task: 'Portfolio update: Add PLC projects', note: 'Update your Google Drive portfolio. Add P3 (conveyor with Factory I/O screenshot) and P4 (filling machine with HMI screenshot).' },
+      { time: '4:00–5:00', task: 'Siemens Sitrain certificate check', note: 'Check Sitrain progress. Complete remaining TIA Portal modules. Get your Siemens certificate today or plan next 2 days to finish.' }
+    ],
+    checklist: ['PLC programs fully commented', 'Portfolio updated with P3 + P4', 'Siemens Sitrain certificate target: this week', 'Applied for 10+ jobs this month', 'Resume updated with PLC projects'],
+    resources: [
+      { type: 'cert', label: 'CERT', text: 'sitrain.siemens.com — Complete TIA Portal certification modules now' },
+      { type: 'free', label: 'FREE', text: 'realpars.com — Review any PLC topics that feel weak before Phase 3' },
+    ],
+    notes: 'PHASE 2 COMPLETE. You now have: conveyor PLC program, filling machine PLC+HMI program, TIA Portal proficiency, PLCSIM experience, Factory I/O simulation. You can confidently say in an interview: "I have programmed conveyor interlocking, sequence logic, timers/counters, and HMI screens in Siemens TIA Portal." This is what 2-year experienced engineers say.'
+  },
+  55: { title: 'SCADA Introduction + Ignition Setup', hours: '6h',
+    schedule: [
+      { time: '9:00–11:00', task: 'Theory: What is SCADA? DCS vs SCADA vs HMI?', note: 'SCADA = Supervisory Control and Data Acquisition. Monitors large geographic area (multiple plants). DCS = Distributed Control System (one large plant). HMI = local panel touchscreen.' },
+      { time: '11:15–1:15', task: 'Install Ignition 8.1 SCADA', note: 'inductiveautomation.com → Download Ignition 8.1. Install gateway. Launch Designer. Create first project. This is the leading SCADA platform in India.' },
+      { time: '2:00–4:00', task: 'Ignition University: First 5 lessons', note: 'inductiveuniversity.com — Complete the "Getting Started" section. Learn: gateway, designer, tag browser, windows basics.' },
+      { time: '4:00–5:00', task: 'Research: SCADA jobs in Maharashtra', note: 'Search "SCADA engineer fresher Pune". What companies? What salary? What experience needed? Set LinkedIn alert.' }
+    ],
+    checklist: ['Understand SCADA vs DCS vs HMI difference', 'Install Ignition 8.1 gateway', 'Complete 5 Ignition University lessons', 'Research SCADA job market', 'Know 3 SCADA vendors used in India (Ignition, WinCC, iFIX)'],
+    resources: [
+      { type: 'free', label: 'FREE', text: 'inductiveautomation.com — Download Ignition 8.1 free (unlimited designer mode)' },
+      { type: 'free', label: 'FREE', text: 'inductiveuniversity.com — 100% free, no credit card, official Ignition training' },
+    ],
+    notes: 'SCADA architecture: field sensors/actuators → PLC/RTU → SCADA server → operator workstations + historian. Know: OPC = OLE for Process Control (communication protocol between PLC and SCADA). OPC-UA is the modern standard. Ignition uses OPC-UA natively. Siemens WinCC uses Siemens proprietary + OPC. This distinction comes up in system integrator interviews.'
+  },
+  75: { title: 'VFD Panel Complete — Project 6 Done', hours: '6h',
+    schedule: [
+      { time: '9:00–11:00', task: 'Finalize VFD panel drawings — Project 6', note: 'Complete all 4 sheets: SLD, wiring schematic (control), panel layout, cable schedule. Add ABB ACS880 parameter table.' },
+      { time: '11:15–1:15', task: 'ABB parameter documentation', note: 'List key ACS880 parameters: Group 1 (status), Group 10 (DI), Group 12 (AI), Group 20 (limits), Group 23 (speed reference). Show you know the drive.' },
+      { time: '2:00–4:00', task: 'Ignition Core Certification exam', hours: '2h', note: 'Go to inductiveautomation.com → Training → Certification. Take Core Certification exam online. Free. Pass = certificate immediately.' },
+      { time: '4:00–5:00', task: 'Phase 3 debrief + Phase 4 prep', note: 'Review all Phase 3 work. What is strong? What needs more practice? Read about ETAP and what Phase 4 entails. Plan the final sprint.' }
+    ],
+    checklist: ['VFD panel drawing set complete (4 sheets)', 'ABB parameter table documented', 'Ignition Core Certification exam taken', 'Portfolio updated with P5 + P6', 'Apply for 5 jobs this week'],
+    resources: [
+      { type: 'cert', label: 'CERT', text: 'inductiveautomation.com/certification — Take Ignition Core Certification exam today. Free!' },
+      { type: 'free', label: 'FREE', text: 'ABB ACS880 parameter list — download from new.abb.com drives documentation' },
+    ],
+    notes: 'PHASE 3 COMPLETE. You now have: SCADA water plant project, VFD panel design, Ignition Core Certificate, ABB drive knowledge combined with your internship experience. Your resume now lists: AutoCAD Electrical, PLC (TIA Portal), SCADA (Ignition/WinCC), HMI, VFD (ABB ACS880). This is a full automation engineer profile. Phase 4 is the final push.'
+  },
+  78: { title: 'ETAP Setup + Load Flow Study Start', hours: '6h',
+    schedule: [
+      { time: '9:00–11:00', task: 'Install ETAP Student Version', note: 'etap.com/students — Register free student account. Download ETAP 21.0 student version. ~3GB. Limited to 25 buses but enough for projects.' },
+      { time: '11:15–1:15', task: 'ETAP interface tour + first model', note: 'Tutorial: "ETAP Tutorial Hindi Beginners". Create: utility source, cable, transformer, bus, 1 motor load. Run basic load flow.' },
+      { time: '2:00–4:00', task: 'Build industrial plant model in ETAP', note: 'Model: 11kV utility → cable → 500kVA transformer → 433V bus → 4 motor loads (15, 30, 45, 75 kW) + lighting + UPS.' },
+      { time: '4:00–5:00', task: 'Job applications: 5 today', note: 'Apply for EPC roles: L&T, Tata Projects, KEC International. Use "ETAP load flow study" in your cover email as differentiator.' }
+    ],
+    checklist: ['Install ETAP student version', 'Create 5-bus industrial model', 'Run first load flow study', 'Read load flow results (bus voltages, loading %)', 'Apply for 5 EPC/design jobs'],
+    resources: [
+      { type: 'free', label: 'FREE', text: 'etap.com/students — Free student ETAP license' },
+      { type: 'yt', label: 'YouTube', text: '"ETAP Load Flow Tutorial Hindi 2024" — step by step full tutorial' },
+    ],
+    notes: 'ETAP load flow gives: bus voltages (should be within ±5% of nominal), branch loading % (should be <80% for normal), power factor at each bus, transformer loading %. For a healthy system: all bus voltages 95–105%, all cables <80% loaded, transformer <80% loaded at full load. These thresholds come up in EPC interviews.'
+  },
+  85: { title: 'Portfolio PDF Complete — Project 8', hours: '6h',
+    schedule: [
+      { time: '9:00–11:00', task: 'Compile all 7 projects into portfolio', note: 'Create master portfolio PDF: Cover page, 1 page per project (screenshot + 3 bullet points each). 10–12 pages total. Professional.' },
+      { time: '11:15–1:15', task: 'Upload portfolio to Google Drive + LinkedIn', note: 'Update Google Drive portfolio folder. Add portfolio PDF link to: LinkedIn summary, LinkedIn featured, email signature, Naukri profile.' },
+      { time: '2:00–4:00', task: 'Resume final version', note: 'Update resume with ALL projects, ALL certifications. Get reviewed on LinkedIn (DM an HR professional to review your resume — many do it free).' },
+      { time: '4:00–5:00', task: 'Mass apply: 10 jobs today', note: 'Apply to 10 jobs in one session. Use saved email template. Attach resume + portfolio link. Naukri, LinkedIn, Indeed, company websites.' }
+    ],
+    checklist: ['Portfolio PDF compiled (10+ pages)', 'All 7 projects included with screenshots', 'Portfolio link updated everywhere', 'Resume final version ready', 'Applied for 10+ jobs today'],
+    resources: [
+      { type: 'free', label: 'FREE', text: 'canva.com — Free portfolio cover page template — professional look in 10 minutes' },
+      { type: 'free', label: 'FREE', text: 'resumeworded.com — Free ATS score for your resume — optimize it' },
+    ],
+    notes: 'Your portfolio PDF should tell a story: "In 90 days I went from AutoCAD basics to a full 7-project portfolio covering all 5 skills that Maharashtra automation companies require. I also have an ABB internship and 3 certifications." That narrative, supported by actual drawings and screenshots, is interview gold. No other fresher will have this.'
+  },
+  88: { title: 'Mock Interviews + Interview Prep', hours: '6h',
+    schedule: [
+      { time: '9:00–11:00', task: 'Mock interview session 1', note: 'Ask a friend/family member to interview you with these questions: "Walk me through your DOL starter project. How does a PLC scan cycle work? What SCADA platforms have you used?" Record on phone.' },
+      { time: '11:15–1:15', task: 'Top 30 interview questions review', note: 'Work through the list at instrumentationtools.com "PLC interview questions". Answer each one out loud. Note which you hesitate on.' },
+      { time: '2:00–4:00', task: 'Industry-specific prep: Manufacturing roles', note: 'For automotive/manufacturing: Study OEE (Overall Equipment Effectiveness), Predictive Maintenance concepts. These are Nashik (Mahindra, Bosch) talking points.' },
+      { time: '4:00–5:00', task: 'LinkedIn outreach: 5 engineers', note: 'Send connection requests to 5 automation engineers in Maharashtra. Message: "Hi, I\'m a fresher learning PLC/SCADA, noticed you work at [company]. Would love to connect." 1 in 5 will reply and may refer you.' }
+    ],
+    checklist: ['1 mock interview completed + recorded', 'Reviewed 30 interview questions', 'Answered each hesitation-question 3 times', 'Sent 5 LinkedIn connection requests', 'Know OEE formula and what it means'],
+    resources: [
+      { type: 'free', label: 'FREE', text: 'instrumentationtools.com — "Automation Interview Questions" — free, comprehensive' },
+      { type: 'free', label: 'FREE', text: 'electrical4u.com — "Electrical Engineering Interview Questions" section' },
+    ],
+    notes: 'The 5 questions most often asked in Maharashtra automation fresher interviews: 1) "Tell me about yourself" — say: BE Electrical, ABB intern, 90 days self-trained in AutoCAD/PLC/SCADA/VFD/ETAP, built 7 projects. 2) "Draw a DOL starter" — you can do this cold. 3) "What is a PLC scan cycle?" 4) "What is SCADA?" 5) "Difference between Relay Panel and PLC Panel?" Know these 5 perfectly.'
+  },
+  89: { title: 'Final Application Sprint', hours: '6h',
+    schedule: [
+      { time: '9:00–11:00', task: 'Apply to 15 jobs in 2 hours', note: 'Naukri, LinkedIn, Indeed. Save time with pre-written email template. Track all applications in a spreadsheet: Company, Role, Date Applied, Status.' },
+      { time: '11:15–1:15', task: 'Email directly to company HR', note: 'Find HR email on LinkedIn for 5 companies. Send personalized email with resume + portfolio. Direct email has higher response rate than portal.' },
+      { time: '2:00–4:00', task: 'Follow up on earlier applications', note: 'Applications from Day 78–85: send follow-up email if no response. Professional: "I applied on [date] and want to reiterate my strong interest..."' },
+      { time: '4:00–5:00', task: 'ABB referral: Contact your internship supervisor', note: 'Email or WhatsApp your ABB supervisor: "I\'ve completed 90 days of additional training in PLC/SCADA/AutoCAD. Could you refer me to the ABB HR team or any contacts at [companies]?" A referral from ABB is worth 50 cold applications.' }
+    ],
+    checklist: ['Applied for 15 jobs today', 'Direct HR emails sent to 5 companies', 'Follow-up emails sent', 'Contacted ABB supervisor for referral', 'Application tracker spreadsheet updated'],
+    resources: [
+      { type: 'free', label: 'FREE', text: 'naukri.com — "Mass Apply" feature for fresh electrical engineer profile' },
+      { type: 'free', label: 'FREE', text: 'Google Sheets — make a simple job tracker: Company | Role | Date | Status | Contact' },
+    ],
+    notes: 'The ABB referral is your secret weapon. Most people forget to leverage their internship network. A single WhatsApp to your ABB supervisor asking if they know anyone hiring could lead to a direct referral. That one message could be more valuable than 50 cold applications. Send it today.'
+  },
+  90: { title: 'Day 90 — MISSION COMPLETE 🎉', hours: '6h',
+    schedule: [
+      { time: '9:00–10:00', task: 'Review everything you have built', note: 'Open each of your 7 projects. Look at what you built in 90 days. That portfolio is YOUR work. No one can take that knowledge away.' },
+      { time: '10:00–12:00', task: 'Final resume + portfolio review', note: 'Final check: is every bullet point in your resume backed by a real project? Is the portfolio PDF under 5MB? Is the Google Drive link working?' },
+      { time: '2:00–4:00', task: 'Set 30-day post-roadmap goals', note: 'You have not stopped. Next 30 days: 10 applications/day, 2 mock interviews/week, 1 more VFD practice session, deepen any weak area.' },
+      { time: '4:00–5:00', task: 'Celebrate + reflect', note: '90 days of 6-hour study while everyone else watched Netflix. You have the skills. You have the portfolio. You have the certifications. Go get that job.' }
+    ],
+    checklist: ['All 7 projects complete', 'Portfolio PDF final version', '3+ certifications earned', 'Resume ATS-optimized and final', '50+ jobs applied', 'Mock interviews done', 'ABB referral contacted', 'Application tracker up to date'],
+    resources: [
+      { type: 'free', label: 'FREE', text: 'Keep learning: pl.innomotics.com, electrical4u.com, realpars.com (daily 30min)' },
+      { type: 'free', label: 'FREE', text: 'Stay active on LinkedIn — 1 post/week about what you\'re learning = recruiter visibility' },
+    ],
+    notes: 'DAY 90. You started here knowing AutoCAD was just a CAD software and PLC was an abbreviation. Now you have: 7 portfolio projects, 3–4 certifications, resume built around the exact skills Maharashtra employers search for, and the confidence to walk into an interview and say — "I built this." That is not luck. That is 90 days of 6 hours/day. Well done.'
+  }
+};
+
+// Fill in missing days with template data
+function getDayData(dayNum) {
+  if (DAY_DATA[dayNum]) return DAY_DATA[dayNum];
+
+  const phase = getPhase(dayNum);
+
+  // Generate smart defaults based on phase
+  const phaseTitles = {
+    1: ['AutoCAD Practice & Revision', 'Drawing Standards Study', 'Component Symbol Practice', 'Wiring Diagram Work', 'Panel Layout Refinement'],
+    2: ['PLC Logic Practice', 'Program Debugging', 'Ladder Logic Exercises', 'Timer/Counter Programs', 'PLC Project Work'],
+    3: ['SCADA Tag Configuration', 'HMI Screen Design', 'Alarm Management', 'VFD Parameter Study', 'Process Simulation'],
+    4: ['ETAP Simulation', 'Job Applications', 'Resume Polish', 'Mock Interview Prep', 'LinkedIn Outreach'],
+  };
+
+  const titles = phaseTitles[phase.id];
+  const title = titles[(dayNum - 1) % titles.length];
+
+  return {
+    title,
+    hours: '6h',
+    schedule: [
+      { time: '9:00–11:00', task: 'Video learning — ' + phase.name, note: 'Continue current phase tutorials. Stay on schedule.' },
+      { time: '11:15–1:15', task: 'Software practice — ' + phase.tag, note: 'Hands-on practice in ' + (phase.id === 1 ? 'AutoCAD Electrical' : phase.id === 2 ? 'TIA Portal' : phase.id === 3 ? 'Ignition/WinCC' : 'ETAP') },
+      { time: '2:00–4:00', task: 'Project work / revision', note: 'Continue the week\'s project milestone. Review yesterday\'s work.' },
+      { time: '4:00–5:00', task: 'Job search + networking', note: 'Apply for 2 jobs. Spend 15 min on LinkedIn.' }
+    ],
+    checklist: ['Complete 2 hours of tutorial', 'Practice in software for 2 hours', 'Work on current project milestone', 'Apply for 2 jobs', 'Update progress tracker'],
+    resources: [
+      { type: 'yt', label: 'YouTube', text: 'Continue current phase YouTube playlist' },
+      { type: 'free', label: 'FREE', text: 'electrical4u.com / instrumentationtools.com — read 1 article today' }
+    ],
+    notes: 'Stay consistent. 6 hours today, every day. Small daily progress compounds into massive results over 90 days. If you\'re feeling stuck, re-watch yesterday\'s key concept and approach the problem differently.'
+  };
+}
+
+// ===== STATE =====
+const STORAGE_KEY = 'vinayak_90day_v2';
+let state = { done: {}, checks: {} };
+
+function loadState() {
+  try {
+    const s = localStorage.getItem(STORAGE_KEY);
+    if (s) state = JSON.parse(s);
+  } catch(e) {}
+}
+
+function saveState() {
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch(e) {}
+}
+
+// ===== HELPERS =====
+function getDateForDay(d) {
+  const dt = new Date(START);
+  dt.setDate(dt.getDate() + d - 1);
+  return dt;
+}
+
+function formatDate(dt) {
+  return dt.toLocaleDateString('en-IN', { day: 'numeric', month: 'short', weekday: 'short' });
+}
+
+function getCurrentDay() {
+  const today = new Date();
+  const start = new Date(START);
+  const diff = Math.floor((today - start) / (1000*60*60*24)) + 1;
+  return Math.max(1, Math.min(90, diff));
+}
+
+// ===== BUILD CALENDAR =====
+function buildCalendar() {
+  const container = document.getElementById('calendar-container');
+  container.innerHTML = '';
+
+  const today = getCurrentDay();
+  let html = '';
+
+  // Group by weeks
+  for (let week = 0; week < 13; week++) {
+    const startDay = week * 7 + 1;
+    const endDay = Math.min(startDay + 6, 90);
+    if (startDay > 90) break;
+
+    const phase = getPhase(startDay);
+
+    html += `<div class="week-section">
+      <div class="week-header">
+        <div class="week-title">Week ${week+1} · Days ${startDay}–${endDay}</div>
+        <span class="week-phase-tag" style="background: ${phase.bg}; color: ${phase.color};">${phase.tag}</span>
+      </div>
+      <div class="day-grid">`;
+
+    for (let d = startDay; d <= endDay; d++) {
+      const dt = getDateForDay(d);
+      const phaseD = getPhase(d);
+      const data = getDayData(d);
+      const isDone = state.done[d];
+      const isToday = d === today;
+
+      let cls = 'day-card';
+      if (isDone) cls += ' done';
+      if (isToday) cls += ' today';
+
+      html += `<div class="${cls}" id="day-${d}" onclick="openDay(${d})">
+        <div class="day-num">Day ${d}${isToday ? ' · TODAY' : ''}</div>
+        <div class="day-date">${formatDate(dt)}</div>
+        <div class="day-title">${data.title}</div>
+        <span class="day-skill" style="background: ${phaseD.bg}; color: ${phaseD.color};">${phaseD.tag}</span>
+        <div class="day-hours">${data.hours}</div>
+        <div class="day-check">${isDone ? '✅' : ''}</div>
+      </div>`;
+    }
+
+    html += '</div></div>';
+  }
+
+  container.innerHTML = html;
+}
+
+// ===== OPEN DAY DETAIL =====
+function openDay(dayNum) {
+  const data = getDayData(dayNum);
+  const phase = getPhase(dayNum);
+  const dt = getDateForDay(dayNum);
+  const panel = document.getElementById('detail-panel');
+
+  document.getElementById('detail-date').textContent = `Day ${dayNum} · ${formatDate(dt)}`;
+  document.getElementById('detail-title').textContent = data.title;
+
+  // Meta badges
+  document.getElementById('detail-meta').innerHTML = `
+    <span style="background: ${phase.bg}; color: ${phase.color}; border: 1px solid ${phase.color}40; font-size: 11px; font-weight: 600; padding: 3px 9px; border-radius: 20px;">${phase.name}</span>
+    <span style="background: rgba(59,130,246,0.1); color: #93C5FD; border: 1px solid rgba(59,130,246,0.3); font-size: 11px; font-weight: 600; padding: 3px 9px; border-radius: 20px;">⏱ ${data.hours} study</span>
+    <span onclick="toggleDone(${dayNum})" style="background: ${state.done[dayNum] ? 'rgba(16,185,129,0.2)' : 'rgba(255,255,255,0.05)'}; color: ${state.done[dayNum] ? '#6EE7B7' : '#8A9BBB'}; border: 1px solid ${state.done[dayNum] ? 'rgba(16,185,129,0.4)' : 'var(--border)'}; font-size: 11px; font-weight: 600; padding: 3px 9px; border-radius: 20px; cursor: pointer;">
+      ${state.done[dayNum] ? '✅ Completed' : '☐ Mark Complete'}
+    </span>
+  `;
+
+  // Schedule
+  const sched = data.schedule.map(s => `
+    <div class="schedule-row">
+      <div class="sched-time">${s.time}</div>
+      <div class="sched-body">
+        <div class="sched-task">${s.task}</div>
+        <div class="sched-note">${s.note}</div>
+      </div>
+    </div>
+  `).join('');
+  document.getElementById('detail-schedule').innerHTML = sched;
+
+  // Checklist
+  const checks = data.checklist.map((item, i) => {
+    const key = `${dayNum}-${i}`;
+    const checked = state.checks[key];
+    return `<div class="checklist-item ${checked ? 'checked' : ''}" onclick="toggleCheck('${key}', this)">
+      <div class="check-circle">${checked ? '✓' : ''}</div>
+      <div class="check-text">${item}</div>
+    </div>`;
+  }).join('');
+  document.getElementById('detail-checklist').innerHTML = checks;
+
+  // Resources
+  const resHtml = data.resources.map(r => {
+    const cls = r.type === 'yt' ? 'res-yt' : r.type === 'free' ? 'res-free' : r.type === 'pdf' ? 'res-pdf' : r.type === 'cert' ? 'res-paid' : 'res-paid';
+    const icon = r.type === 'yt' ? '▶' : r.type === 'cert' ? '🏆' : '📚';
+    return `<div style="padding: 8px 0; border-bottom: 1px solid var(--border);">
+      <span class="res-link ${cls}">${icon} ${r.label}</span>
+      <span style="font-size: 12px; color: var(--text2);">${r.text}</span>
+    </div>`;
+  }).join('');
+  document.getElementById('detail-resources').innerHTML = resHtml;
+
+  document.getElementById('detail-notes').textContent = data.notes;
+
+  panel.classList.add('open');
+  panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+}
+
+function closeDetail() {
+  document.getElementById('detail-panel').classList.remove('open');
+}
+
+function toggleDone(dayNum) {
+  state.done[dayNum] = !state.done[dayNum];
+  saveState();
+  buildCalendar();
+  openDay(dayNum); // refresh panel
+  updateProgress();
+}
+
+function toggleCheck(key, el) {
+  state.checks[key] = !state.checks[key];
+  saveState();
+  el.classList.toggle('checked');
+  const circle = el.querySelector('.check-circle');
+  circle.textContent = state.checks[key] ? '✓' : '';
+}
+
+// ===== PROGRESS =====
+function updateProgress() {
+  const total = 90;
+  const done = Object.values(state.done).filter(Boolean).length;
+  const pct = Math.round((done / total) * 100);
+
+  document.getElementById('master-pct').textContent = pct + '%';
+  document.getElementById('master-bar').style.width = pct + '%';
+
+  // Per-phase / skill breakdown (approximation)
+  const phase1done = Object.keys(state.done).filter(k => +k >= 1 && +k <= 20 && state.done[k]).length;
+  const phase2done = Object.keys(state.done).filter(k => +k >= 21 && +k <= 50 && state.done[k]).length;
+  const phase3done = Object.keys(state.done).filter(k => +k >= 51 && +k <= 75 && state.done[k]).length;
+  const phase4done = Object.keys(state.done).filter(k => +k >= 76 && +k <= 90 && state.done[k]).length;
+
+  const setBar = (id, pId, val) => {
+    const el = document.getElementById(id);
+    const pt = document.getElementById(pId);
+    if (el) { el.style.width = val + '%'; }
+    if (pt) { pt.textContent = val + '%'; }
+  };
+
+  setBar('bar-autocad', 'pct-autocad', Math.round((phase1done/20)*100));
+  setBar('bar-plc', 'pct-plc', Math.round((phase2done/30)*100));
+  setBar('bar-scada', 'pct-scada', Math.round((Math.min(phase3done, 17)/17)*100));
+  setBar('bar-vfd', 'pct-vfd', Math.round((Math.max(0, phase3done-17)/8)*100));
+  setBar('bar-etap', 'pct-etap', Math.round((phase4done/15)*100));
+
+  // Today badge
+  const today = getCurrentDay();
+  document.getElementById('today-badge').textContent = `Day ${today} of 90`;
+}
+
+// ===== TAB SWITCHING =====
+function switchTab(tab) {
+  document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('tab-' + tab).classList.add('active');
+  event.target.classList.add('active');
+}
+
+// ===== PHASE JUMP =====
+function jumpToPhase(phase) {
+  // Update phase pills
+  document.querySelectorAll('.phase-pill').forEach((p, i) => {
+    p.classList.toggle('active', i + 1 === phase);
+  });
+
+  switchTab('calendar');
+  document.querySelectorAll('.nav-tab').forEach((t, i) => {
+    t.classList.toggle('active', i === 1);
+  });
+
+  // Scroll to phase in calendar
+  setTimeout(() => {
+    const phaseDay = [1, 21, 51, 76][phase - 1];
+    const el = document.getElementById('day-' + phaseDay);
+    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }, 200);
+}
+
+// ===== INIT =====
+loadState();
+buildCalendar();
+updateProgress();
+
+// Trigger progress bar animation
+setTimeout(() => updateProgress(), 300);
+</script>
+
+</body>
+</html>
